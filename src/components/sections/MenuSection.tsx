@@ -130,7 +130,7 @@ export default function MenuSection() {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/40" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/40" />
         </div>
 
         <div className="relative z-10 text-center px-4 mt-12 flex flex-col items-center">
@@ -275,11 +275,11 @@ export default function MenuSection() {
                       >
                         {/* Category Header */}
                         <div className="flex items-center gap-4 mb-8">
-                          <div className="h-[1px] flex-grow bg-gradient-to-r from-transparent to-gold" />
+                          <div className="h-px grow bg-linear-to-r from-transparent to-gold" />
                           <h2 className="font-display text-3xl text-gold uppercase tracking-widest px-4">
                             {category}s
                           </h2>
-                          <div className="h-[1px] flex-grow bg-gradient-to-l from-transparent to-gold" />
+                          <div className="h-px grow bg-linear-to-l from-transparent to-gold" />
                         </div>
 
                         {/* Grid/List Rendering */}
@@ -301,7 +301,7 @@ export default function MenuSection() {
                                     {item.tags.includes("popular") && <Badge className="bg-gold text-black rounded-none uppercase text-[10px] px-2 py-0 h-5 border-none">Popular</Badge>}
                                   </div>
                                 </div>
-                                <div className="p-5 flex flex-col flex-grow">
+                                <div className="p-5 flex flex-col grow">
                                   <div className="flex justify-between items-start mb-3">
                                     <div className="flex gap-2 flex-wrap">
                                       {item.tags.filter(t => t === 'veg' || t === 'spicy').map(tag => (
@@ -313,8 +313,8 @@ export default function MenuSection() {
                                     <span className="font-display text-xl text-gold shrink-0">BDT {item.price.toLocaleString()}</span>
                                   </div>
                                   <h3 className="font-display text-xl text-white mb-2 line-clamp-1">{item.name}</h3>
-                                  <p className="font-body text-sm font-light text-[#A09880] leading-relaxed line-clamp-2 mb-4 flex-grow">{item.description}</p>
-                                  <div className="w-full h-[1px] bg-restaurant-border/30 mb-4" />
+                                  <p className="font-body text-sm font-light text-[#A09880] leading-relaxed line-clamp-2 mb-4 grow">{item.description}</p>
+                                  <div className="w-full h-px bg-restaurant-border/30 mb-4" />
                                   <div className="flex justify-between items-center">
                                     <div className="flex gap-3 text-lg bg-black/20 px-2 py-1 rounded">
                                       {item.tags.includes("veg") && <VegIcon />}
@@ -337,7 +337,7 @@ export default function MenuSection() {
                                 <div className="relative h-full w-32 shrink-0 overflow-hidden">
                                   <Image src={item.image} alt={item.name} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
                                 </div>
-                                <div className="p-4 flex flex-col justify-center flex-grow min-w-0 pr-6">
+                                <div className="p-4 flex flex-col justify-center grow min-w-0 pr-6">
                                   <h3 className="font-display text-xl text-white mb-1 truncate">{item.name}</h3>
                                   <p className="font-body text-sm font-light text-[#A09880] truncate">{item.description}</p>
                                 </div>

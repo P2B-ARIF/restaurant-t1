@@ -61,7 +61,7 @@ export default function GallerySection() {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/40" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/40" />
         </div>
 
         <div className="relative z-10 text-center px-4 mt-12 flex flex-col items-center">
@@ -136,11 +136,11 @@ export default function GallerySection() {
 
       {/* Lightbox Dialog */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-        <DialogContent className="max-w-[100vw] h-[100dvh] max-h-[100dvh] bg-[#050505]/95 backdrop-blur-xl border-none p-0 flex flex-col rounded-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 mt-0 sm:mt-0 xl:mt-0 lg:mt-0">
+        <DialogContent className="max-w-[100vw] h-dvh max-h-dvh bg-[#050505]/95 backdrop-blur-xl border-none p-0 flex flex-col rounded-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 mt-0 sm:mt-0 xl:mt-0 lg:mt-0">
           <DialogTitle className="sr-only">Image Gallery Full View</DialogTitle>
           <DialogDescription className="sr-only">Detailed view of the selected photo.</DialogDescription>
 
-          <div className="relative flex-grow flex items-center justify-center p-4 lg:p-12 w-full h-full">
+          <div className="relative grow flex items-center justify-center p-4 lg:p-12 w-full h-full">
             {currentImgData && (
               <>
                 <div className="relative w-full h-full max-h-[85vh] max-w-[85vw] mx-auto flex items-center justify-center">

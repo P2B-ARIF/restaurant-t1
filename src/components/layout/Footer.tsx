@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { restaurantData } from "@/data/restaurant";
-import { MapPin, Phone, Mail, Instagram, Facebook, Twitter } from "lucide-react";
-import { motion, Variants } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
+import { restaurantData } from "@/data/restaurant";
+import { motion, Variants } from "framer-motion";
+import { Facebook, Instagram, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import Link from "next/link";
 
 const quickLinks = [
   { name: "Home", href: "/" },
@@ -26,8 +26,8 @@ const containerVariants: Variants = {
 
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     y: 0,
     transition: { type: "spring", stiffness: 100, damping: 20 }
   },
@@ -39,7 +39,7 @@ export function Footer() {
   return (
     <footer className="bg-restaurant-surface overflow-hidden pt-20">
       {/* Top Gold Divider */}
-      <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#C9A84C]/50 to-transparent mb-16" />
+      <div className="w-full h-px bg-linear-to-r from-transparent via-[#C9A84C]/50 to-transparent mb-16" />
 
       <div className="container mx-auto px-4">
         <motion.div
@@ -57,7 +57,7 @@ export function Footer() {
                 <span className="font-display text-white text-[32px]">Maison</span>
               </div>
             </Link>
-            
+
             <p className="text-restaurant-muted text-sm leading-relaxed mb-8 max-w-[280px]">
               {restaurantData.description.split('.')[0]}. Experience culinary excellence in every bite.
             </p>
@@ -78,14 +78,14 @@ export function Footer() {
           {/* Column 2: Quick Links */}
           <motion.div variants={itemVariants}>
             <h4 className="font-display text-[#C9A84C] tracking-luxury text-sm uppercase font-semibold mb-8 flex items-center gap-3">
-              <span className="w-6 h-[1px] bg-[#C9A84C]" />
+              <span className="w-6 h-px bg-[#C9A84C]" />
               Navigate
             </h4>
             <ul className="space-y-4">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <Link 
-                    href={link.href} 
+                  <Link
+                    href={link.href}
                     className="text-restaurant-muted hover:text-[#C9A84C] transition-all duration-300 inline-block hover:translate-x-1"
                   >
                     {link.name}
@@ -98,18 +98,17 @@ export function Footer() {
           {/* Column 3: Hours */}
           <motion.div variants={itemVariants}>
             <h4 className="font-display text-[#C9A84C] tracking-luxury text-sm uppercase font-semibold mb-8 flex items-center gap-3">
-              <span className="w-6 h-[1px] bg-[#C9A84C]" />
+              <span className="w-6 h-px bg-[#C9A84C]" />
               Hours
             </h4>
             <ul className="space-y-3">
               {restaurantData.businessHours.map((hour) => {
                 const isToday = currentDay === hour.day;
                 return (
-                  <li 
-                    key={hour.day} 
-                    className={`flex justify-between items-center text-sm py-1 border-b border-restaurant-border/30 last:border-0 ${
-                      isToday ? "text-[#C9A84C] font-medium" : "text-restaurant-muted"
-                    }`}
+                  <li
+                    key={hour.day}
+                    className={`flex justify-between items-center text-sm py-1 border-b border-restaurant-border/30 last:border-0 ${isToday ? "text-[#C9A84C] font-medium" : "text-restaurant-muted"
+                      }`}
                   >
                     <span>{hour.day}</span>
                     {hour.isClosed ? (
@@ -126,7 +125,7 @@ export function Footer() {
           {/* Column 4: Contact */}
           <motion.div variants={itemVariants}>
             <h4 className="font-display text-[#C9A84C] tracking-luxury text-sm uppercase font-semibold mb-8 flex items-center gap-3">
-              <span className="w-6 h-[1px] bg-[#C9A84C]" />
+              <span className="w-6 h-px bg-[#C9A84C]" />
               Find Us
             </h4>
             <address className="not-italic space-y-6 text-sm">

@@ -1,12 +1,16 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { MenuSkeleton } from "@/components/skeletons/MenuSkeleton";
-
-const MenuSection = dynamic(() => import("@/components/sections/MenuSection"), {
-  loading: () => <MenuSkeleton />,
-});
+import Hero from "./_sections/Hero";
+import MenuSection from "./_sections/MenuSection";
 
 export default function MenuPage() {
-  return <MenuSection />;
+  return (
+    <div className="bg-restaurant-bg min-h-screen pt-20">
+      {/* SECTION 1: HERO */}
+      <Hero />
+
+      {/* SECTION 2: MENU */}
+      <MenuSection />
+    </div>
+  );
 }

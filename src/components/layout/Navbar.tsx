@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { Menu, X, Utensils, Instagram, Facebook, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { Facebook, Instagram, Menu, Twitter, Utensils, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -39,11 +39,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled
           ? "bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[rgba(201,168,76,0.15)] py-4"
           : "bg-transparent py-6"
-      }`}
+        }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         {/* Logo */}
@@ -65,15 +64,13 @@ export function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`relative font-body text-sm uppercase tracking-wide group transition-colors ${
-                  isActive ? "text-[#C9A84C]" : "text-[#F5F0E8] hover:text-[#C9A84C]"
-                }`}
+                className={`relative font-body text-sm uppercase tracking-wide group transition-colors ${isActive ? "text-[#C9A84C]" : "text-[#F5F0E8] hover:text-[#C9A84C]"
+                  }`}
               >
                 {link.name}
                 <span
-                  className={`absolute -bottom-1 left-0 h-[1px] bg-[#C9A84C] transition-all duration-300 ${
-                    isActive ? "w-full" : "w-0 group-hover:w-full"
-                  }`}
+                  className={`absolute -bottom-1 left-0 h-px bg-[#C9A84C] transition-all duration-300 ${isActive ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
                 />
               </Link>
             );
@@ -85,7 +82,7 @@ export function Navbar() {
           <Link href="/reservation">
             <Button
               variant="outline"
-              className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-gradient-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs h-10 px-6 transition-all duration-300 group"
+              className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-linear-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs h-10 px-6 transition-all duration-300 group"
             >
               <Utensils className="w-4 h-4 mr-2 group-hover:text-black" />
               Reserve a Table
@@ -135,7 +132,7 @@ export function Navbar() {
             transition={{ type: "tween", duration: 0.4, ease: "easeInOut" }}
             className="fixed inset-0 bg-[#0A0A0A] z-40 lg:hidden overflow-y-auto"
           >
-            <div className="flex flex-col items-center justify-center min-h-[100dvh] pt-28 pb-12 px-4 w-full">
+            <div className="flex flex-col items-center justify-center min-h-dvh pt-28 pb-12 px-4 w-full">
               <nav className="flex flex-col items-center gap-6 sm:gap-8 text-center w-full">
                 {navLinks.map((link, i) => (
                   <motion.div
@@ -147,9 +144,8 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`font-display text-3xl sm:text-5xl transition-colors ${
-                        pathname === link.href ? "text-[#C9A84C]" : "text-[#F5F0E8] hover:text-[#C9A84C]"
-                      }`}
+                      className={`font-display text-3xl sm:text-5xl transition-colors ${pathname === link.href ? "text-[#C9A84C]" : "text-[#F5F0E8] hover:text-[#C9A84C]"
+                        }`}
                     >
                       {link.name}
                     </Link>
@@ -166,7 +162,7 @@ export function Navbar() {
                 <Link href="/reservation" onClick={() => setIsMobileMenuOpen(false)}>
                   <Button
                     variant="outline"
-                    className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-gradient-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs sm:text-sm h-11 sm:h-12 px-6 sm:px-8 mb-8 sm:mb-12"
+                    className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-linear-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs sm:text-sm h-11 sm:h-12 px-6 sm:px-8 mb-8 sm:mb-12"
                   >
                     <Utensils className="w-4 h-4 mr-2" />
                     Reserve a Table

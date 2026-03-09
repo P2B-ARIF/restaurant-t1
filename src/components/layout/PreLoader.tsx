@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export function PreLoader({ onComplete }: { onComplete: () => void }) {
   const [isVisible, setIsVisible] = useState(true);
@@ -19,24 +19,24 @@ export function PreLoader({ onComplete }: { onComplete: () => void }) {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          className="fixed inset-0 z-[100] bg-[#0A0A0A] flex items-center justify-center overflow-hidden"
+          className="fixed inset-0 z-100 bg-[#0A0A0A] flex items-center justify-center overflow-hidden"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}
         >
           {/* Top Half Exit */}
           <motion.div
-            className="absolute top-0 left-0 w-full h-1/2 bg-[#0A0A0A] z-[101]"
+            className="absolute top-0 left-0 w-full h-1/2 bg-[#0A0A0A] z-101"
             exit={{ y: "-100%" }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           />
           {/* Bottom Half Exit */}
           <motion.div
-            className="absolute bottom-0 left-0 w-full h-1/2 bg-[#0A0A0A] z-[101]"
+            className="absolute bottom-0 left-0 w-full h-1/2 bg-[#0A0A0A] z-101"
             exit={{ y: "100%" }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           />
 
-          <div className="relative z-[102] flex flex-col items-center">
+          <div className="relative z-102 flex flex-col items-center">
             <div className="flex items-baseline gap-2 mb-2">
               <motion.span
                 initial={{ opacity: 0, y: 10 }}
@@ -55,14 +55,14 @@ export function PreLoader({ onComplete }: { onComplete: () => void }) {
                 Maison
               </motion.span>
             </div>
-            
+
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: 80 }}
               transition={{ delay: 0.8, duration: 0.8 }}
-              className="h-[1px] bg-gold mb-3"
+              className="h-px bg-gold mb-3"
             />
-            
+
             <motion.span
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

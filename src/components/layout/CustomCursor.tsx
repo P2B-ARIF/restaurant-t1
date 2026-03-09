@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion, useSpring } from "framer-motion";
+import { useEffect, useState } from "react";
 
 export function CustomCursor() {
   const [isHovering, setIsHovering] = useState(false);
@@ -11,7 +11,7 @@ export function CustomCursor() {
   // Smooth springs for cursor position
   const springConfigInner = { damping: 40, stiffness: 400, mass: 0.1 };
   const springConfigOuter = { damping: 30, stiffness: 200, mass: 0.2 };
-  
+
   const cursorXInner = useSpring(-100, springConfigInner);
   const cursorYInner = useSpring(-100, springConfigInner);
   const cursorXOuter = useSpring(-100, springConfigOuter);
@@ -75,7 +75,7 @@ export function CustomCursor() {
     <>
       {/* Inner Dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2.5 h-2.5 bg-gold rounded-full pointer-events-none z-[9999] flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2"
+        className="fixed top-0 left-0 w-2.5 h-2.5 bg-gold rounded-full pointer-events-none z-9999 flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2"
         style={{
           x: cursorXInner,
           y: cursorYInner,
@@ -89,7 +89,7 @@ export function CustomCursor() {
 
       {/* Outer Ring */}
       <motion.div
-        className="fixed top-0 left-0 w-9 h-9 border-2 border-gold/50 rounded-full pointer-events-none z-[9998] flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2"
+        className="fixed top-0 left-0 w-9 h-9 border-2 border-gold/50 rounded-full pointer-events-none z-9998 flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2"
         style={{
           x: cursorXOuter,
           y: cursorYOuter,
@@ -102,7 +102,7 @@ export function CustomCursor() {
         transition={{ duration: 0.2 }}
       >
         <motion.span
-          className="font-body text-[8px] uppercase tracking-widest text-gold opacity-0 mt-[1px]"
+          className="font-body text-[8px] uppercase tracking-widest text-gold opacity-0 mt-px"
           animate={{ opacity: isHovering ? 1 : 0 }}
           transition={{ duration: 0.2, delay: isHovering ? 0.1 : 0 }}
         >
