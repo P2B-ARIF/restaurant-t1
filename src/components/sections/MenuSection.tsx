@@ -452,10 +452,10 @@ export default function MenuSection() {
                 ))}
               </div>
               
-              <Link href="#" className="font-body text-gold uppercase tracking-widest text-sm font-medium hover:underline hover:underline-offset-4 transition-all group inline-flex items-center">
+              <button onClick={() => window.scrollTo({top:0, behavior:'smooth'})} className="font-body text-gold uppercase tracking-widest text-sm font-medium hover:underline hover:underline-offset-4 transition-all group inline-flex items-center">
                 View Full Drinks List
                 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" />
-              </Link>
+              </button>
             </AnimateOnScroll>
             
             <AnimateOnScroll className="bg-[#161616] p-10 md:p-14 border border-restaurant-border/20 relative">

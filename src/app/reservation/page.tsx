@@ -446,7 +446,7 @@ export default function ReservationPage() {
                         <p className="font-body text-restaurant-muted text-sm font-light leading-relaxed mb-3">
                           {restaurantData.address}
                         </p>
-                        <a href="#" className="text-gold text-xs uppercase tracking-widest hover:underline hover:underline-offset-4">View on Map →</a>
+                        <a href="https://maps.google.com/?q=123+Gulshan+Avenue,+Dhaka" target="_blank" rel="noopener noreferrer" className="text-gold text-xs uppercase tracking-widest hover:underline hover:underline-offset-4">View on Map →</a>
                       </div>
                     </div>
 

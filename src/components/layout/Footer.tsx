@@ -11,8 +11,7 @@ const quickLinks = [
   { name: "Menu", href: "/menu" },
   { name: "About", href: "/about" },
   { name: "Gallery", href: "/gallery" },
-  { name: "Contact", href: "/contact" },
-  { name: "Reservations", href: "/reservations" },
+  { name: "Reservations", href: "/reservation" },
 ];
 
 const containerVariants: Variants = {
@@ -64,13 +63,13 @@ export function Footer() {
             </p>
 
             <div className="flex gap-4 mt-auto">
-              <a href="#" className="w-10 h-10 rounded-full border border-restaurant-border flex items-center justify-center text-[#C9A84C] hover:bg-[#C9A84C] hover:text-black transition-all duration-300 transform hover:scale-110">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-restaurant-border flex items-center justify-center text-[#C9A84C] hover:bg-[#C9A84C] hover:text-black transition-all duration-300 transform hover:scale-110">
                 <Instagram size={18} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full border border-restaurant-border flex items-center justify-center text-[#C9A84C] hover:bg-[#C9A84C] hover:text-black transition-all duration-300 transform hover:scale-110">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-restaurant-border flex items-center justify-center text-[#C9A84C] hover:bg-[#C9A84C] hover:text-black transition-all duration-300 transform hover:scale-110">
                 <Facebook size={18} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full border border-restaurant-border flex items-center justify-center text-[#C9A84C] hover:bg-[#C9A84C] hover:text-black transition-all duration-300 transform hover:scale-110">
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-restaurant-border flex items-center justify-center text-[#C9A84C] hover:bg-[#C9A84C] hover:text-black transition-all duration-300 transform hover:scale-110">
                 <Twitter size={18} />
               </a>
             </div>
@@ -113,10 +112,10 @@ export function Footer() {
                     }`}
                   >
                     <span>{hour.day}</span>
-                    {hour.closed ? (
+                    {hour.isClosed ? (
                       <Badge variant="destructive" className="bg-red-900/40 text-red-200 border-red-900/50 rounded-sm px-2 py-0 h-5 font-normal">Closed</Badge>
                     ) : (
-                      <span className={isToday ? "text-white" : ""}>{hour.open} - {hour.close}</span>
+                      <span className={isToday ? "text-white" : ""}>{hour.openTime} - {hour.closeTime}</span>
                     )}
                   </li>
                 );

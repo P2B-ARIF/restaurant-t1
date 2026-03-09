@@ -491,7 +491,7 @@ export default function Home() {
           <AnimateOnScroll>
             <SectionLabel>Follow Our Journey</SectionLabel>
             <div className="flex justify-center mb-6">
-              <a href="#" className="text-gold hover:text-white transition-colors">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white transition-colors">
                 <Instagram className="w-12 h-12 stroke-[1.5]" />
               </a>
             </div>

@@ -205,7 +205,7 @@ export default function GallerySection() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-1 md:gap-4 mb-16">
             {galleryData.slice(0, 6).map((img, i) => (
               <AnimateOnScroll key={`ig-${i}`} delay={i * 0.1}>
-                <a href="#" className="block relative aspect-square group overflow-hidden bg-[#0A0A0A]">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="block relative aspect-square group overflow-hidden bg-[#0A0A0A]">
                   <Image 
                     src={img.url} 
                     alt="Instagram Post" 

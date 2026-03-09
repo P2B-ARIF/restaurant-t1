@@ -82,13 +82,15 @@ export function Navbar() {
 
         {/* Desktop Reserve Button */}
         <div className="hidden lg:block">
-          <Button
-            variant="outline"
-            className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-gradient-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs h-10 px-6 transition-all duration-300 group"
-          >
-            <Utensils className="w-4 h-4 mr-2 group-hover:text-black" />
-            Reserve a Table
-          </Button>
+          <Link href="/reservation">
+            <Button
+              variant="outline"
+              className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-gradient-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs h-10 px-6 transition-all duration-300 group"
+            >
+              <Utensils className="w-4 h-4 mr-2 group-hover:text-black" />
+              Reserve a Table
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Hamburger */}
@@ -127,60 +129,63 @@ export function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
+            initial={{ opacity: 0, x: "100%" }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: "100%" }}
             transition={{ type: "tween", duration: 0.4, ease: "easeInOut" }}
-            className="fixed inset-0 bg-[#0A0A0A]/98 z-40 flex flex-col justify-center items-center lg:hidden"
+            className="fixed inset-0 bg-[#0A0A0A] z-40 lg:hidden overflow-y-auto"
           >
-            <nav className="flex flex-col items-center gap-8 text-center mt-20">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 + i * 0.1 }}
-                >
-                  <Link
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`font-display text-4xl sm:text-5xl transition-colors ${
-                      pathname === link.href ? "text-[#C9A84C]" : "text-[#F5F0E8] hover:text-[#C9A84C]"
-                    }`}
+            <div className="flex flex-col items-center justify-center min-h-[100dvh] pt-28 pb-12 px-4 w-full">
+              <nav className="flex flex-col items-center gap-6 sm:gap-8 text-center w-full">
+                {navLinks.map((link, i) => (
+                  <motion.div
+                    key={link.name}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 + i * 0.1 }}
                   >
-                    {link.name}
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
+                    <Link
+                      href={link.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={`font-display text-3xl sm:text-5xl transition-colors ${
+                        pathname === link.href ? "text-[#C9A84C]" : "text-[#F5F0E8] hover:text-[#C9A84C]"
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  </motion.div>
+                ))}
+              </nav>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="mt-12 flex flex-col items-center"
-            >
-              <Button
-                variant="outline"
-                className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-gradient-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-sm h-12 px-8 mb-12"
-                onClick={() => setIsMobileMenuOpen(false)}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+                className="mt-10 flex flex-col items-center shrink-0"
               >
-                <Utensils className="w-4 h-4 mr-2" />
-                Reserve a Table
-              </Button>
+                <Link href="/reservation" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button
+                    variant="outline"
+                    className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-gradient-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs sm:text-sm h-11 sm:h-12 px-6 sm:px-8 mb-8 sm:mb-12"
+                  >
+                    <Utensils className="w-4 h-4 mr-2" />
+                    Reserve a Table
+                  </Button>
+                </Link>
 
-              <div className="flex gap-6 mt-auto">
-                <Link href="#" className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors">
-                  <Instagram size={24} />
-                </Link>
-                <Link href="#" className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors">
-                  <Facebook size={24} />
-                </Link>
-                <Link href="#" className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors">
-                  <Twitter size={24} />
-                </Link>
-              </div>
-            </motion.div>
+                <div className="flex gap-6 mt-4">
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors">
+                    <Instagram size={24} />
+                  </a>
+                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors">
+                    <Facebook size={24} />
+                  </a>
+                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors">
+                    <Twitter size={24} />
+                  </a>
+                </div>
+              </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
