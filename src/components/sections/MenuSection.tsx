@@ -1,22 +1,22 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Heart, Instagram, LayoutGrid, List as ListIcon, Mail, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useMemo, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Search, LayoutGrid, List as ListIcon, Heart, Instagram, Mail, ArrowRight } from "lucide-react";
+import { useMemo, useState } from "react";
 
-import { menuData } from "@/data/menu";
 import { galleryData } from "@/data/gallery";
+import { menuData } from "@/data/menu";
 import { MenuItem } from "@/types";
 
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Slider } from "@/components/ui/slider";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { Slider } from "@/components/ui/slider";
 
 // --- Helper Components ---
 const VegIcon = () => <span title="Vegetarian">🌿</span>;
@@ -60,9 +60,9 @@ export default function MenuSection() {
       const matchCategory = activeCategory === "all" || item.category === activeCategory;
       const matchTags = activeTags.length === 0 || activeTags.every(tag => item.tags.includes(tag as any));
       const matchPrice = item.price >= priceRange[0] && item.price <= priceRange[1];
-      const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          item.description.toLowerCase().includes(searchQuery.toLowerCase());
-      
+      const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.description.toLowerCase().includes(searchQuery.toLowerCase());
+
       return matchCategory && matchTags && matchPrice && matchSearch;
     });
   }, [activeCategory, activeTags, priceRange, searchQuery]);
@@ -119,12 +119,12 @@ export default function MenuSection() {
 
   return (
     <div className="bg-restaurant-bg min-h-screen pt-20">
-      
+
       {/* SECTION 1: PAGE HERO */}
       <section className="relative h-[60vh] w-full flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src={galleryData[5]?.url || "/placeholder.jpg"}
+            src={galleryData[5]?.url || "/images/chris-liverani-oCsaxvGCehM-unsplash.jpg"}
             alt="Menu Cover"
             fill
             className="object-cover"
@@ -132,7 +132,7 @@ export default function MenuSection() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/40" />
         </div>
-        
+
         <div className="relative z-10 text-center px-4 mt-12 flex flex-col items-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <SectionLabel>Our Menu</SectionLabel>
@@ -152,25 +152,25 @@ export default function MenuSection() {
           <div className="font-body font-light text-restaurant-muted text-sm">
             Showing <strong className="text-white">{filteredItems.length}</strong> dishes
           </div>
-          
+
           <div className="relative w-full md:max-w-md">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-restaurant-muted" />
-            <Input 
-              placeholder="Search dishes, ingredients..." 
+            <Input
+              placeholder="Search dishes, ingredients..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-[#161616] border-restaurant-border/50 text-white pl-11 h-12 focus-visible:ring-gold focus-visible:ring-1 focus-visible:ring-offset-0 rounded-none placeholder:text-restaurant-faint"
             />
           </div>
-          
+
           <div className="flex gap-2 bg-[#161616] p-1 border border-restaurant-border/50">
-            <button 
+            <button
               onClick={() => setViewMode("grid")}
               className={`p-2 transition-colors ${viewMode === "grid" ? "bg-gold text-black" : "text-restaurant-muted hover:text-white"}`}
             >
               <LayoutGrid className="w-4 h-4" />
             </button>
-            <button 
+            <button
               onClick={() => setViewMode("list")}
               className={`p-2 transition-colors ${viewMode === "list" ? "bg-gold text-black" : "text-restaurant-muted hover:text-white"}`}
             >
@@ -184,20 +184,20 @@ export default function MenuSection() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-12">
-            
+
             {/* Sidebar Filters */}
             <aside className="lg:w-[280px] shrink-0 space-y-12">
               <div className="sticky top-48 pr-4">
                 <SectionLabel>Filter By</SectionLabel>
-                
+
                 {/* Categories */}
                 <div className="mb-8">
                   <h4 className="font-display text-white text-xl mb-4">Category</h4>
                   <div className="space-y-3">
                     {categories.map(cat => (
-                      <CustomCheckbox 
-                        key={cat.id} 
-                        label={cat.label} 
+                      <CustomCheckbox
+                        key={cat.id}
+                        label={cat.label}
                         count={categoryCounts[cat.id] || 0}
                         checked={activeCategory === cat.id}
                         onChange={() => setActiveCategory(cat.id)}
@@ -211,9 +211,9 @@ export default function MenuSection() {
                   <h4 className="font-display text-white text-xl mb-4">Dietary & Specials</h4>
                   <div className="space-y-3">
                     {dietTags.map(tag => (
-                      <CustomCheckbox 
-                        key={tag.id} 
-                        label={tag.label} 
+                      <CustomCheckbox
+                        key={tag.id}
+                        label={tag.label}
                         checked={activeTags.includes(tag.id)}
                         onChange={() => toggleTag(tag.id)}
                       />
@@ -239,9 +239,9 @@ export default function MenuSection() {
                   </div>
                 </div>
 
-                <Button 
+                <Button
                   onClick={clearFilters}
-                  variant="ghost" 
+                  variant="ghost"
                   className="w-full text-sm font-body uppercase tracking-widest text-gold hover:bg-gold/10 hover:text-gold rounded-none"
                 >
                   Clear All Filters
@@ -253,7 +253,7 @@ export default function MenuSection() {
             <div className="flex-1 min-w-0">
               <AnimatePresence mode="wait">
                 {filteredItems.length === 0 ? (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                     className="flex flex-col items-center justify-center h-[400px] bg-[#111111] border border-restaurant-border/20 text-center p-8"
                   >
@@ -267,7 +267,7 @@ export default function MenuSection() {
                 ) : (
                   <div className="space-y-16">
                     {Object.entries(groupedItems).map(([category, items]) => (
-                      <motion.div 
+                      <motion.div
                         key={category}
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -284,8 +284,8 @@ export default function MenuSection() {
 
                         {/* Grid/List Rendering */}
                         <div className={
-                          viewMode === "grid" 
-                            ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" 
+                          viewMode === "grid"
+                            ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
                             : "space-y-4"
                         }>
                           {items.map((item) => (
@@ -322,7 +322,7 @@ export default function MenuSection() {
                                       {item.tags.includes("chefs-special") && <ChefSpecialIcon />}
                                       {item.tags.length === 0 && <span className="opacity-0 w-4 h-4"></span>}
                                     </div>
-                                    <button 
+                                    <button
                                       onClick={() => toggleFavorite(item.id)}
                                       className="text-restaurant-muted hover:text-gold transition-colors focus:outline-none"
                                     >
@@ -376,28 +376,28 @@ export default function MenuSection() {
             <div className="bg-[#161616] border border-gold/10 grid lg:grid-cols-2 relative shadow-2xl">
               <div className="absolute top-0 right-0 w-32 h-32 border-t border-r border-gold/30 pointer-events-none" />
               <div className="absolute bottom-0 left-0 w-32 h-32 border-b border-l border-gold/30 pointer-events-none" />
-              
+
               <AnimateOnScroll className="relative aspect-square lg:aspect-auto h-full overflow-hidden">
                 <Image src={chefSpecialItem.image} alt="Chef Special" fill className="object-cover" />
               </AnimateOnScroll>
-              
+
               <AnimateOnScroll className="p-10 md:p-16 flex flex-col justify-center">
                 <SectionLabel>Chef's Recommendation</SectionLabel>
                 <h2 className="font-display italic text-4xl lg:text-5xl text-white mb-6">"{chefSpecialItem.name}"</h2>
                 <Badge className="w-fit bg-gold text-black rounded-none uppercase tracking-widest font-body font-medium text-xs mb-6 border-none px-4 py-1">
                   Limited Availability
                 </Badge>
-                
+
                 <p className="font-body text-[#A09880] leading-relaxed mb-8">
                   {chefSpecialItem.description} This dish represents the pinnacle of our seasonal offerings, sourcing the finest ingredients at their absolute peak of flavor.
                 </p>
-                
+
                 <div className="space-y-1 mb-10 font-body text-sm text-restaurant-faint uppercase tracking-wider">
                   <p>• Handpicked seasonal herbs</p>
                   <p>• 12-hour preparation process</p>
                   <p>• Best paired with Pinot Noir</p>
                 </div>
-                
+
                 <div className="flex items-center justify-between mt-auto">
                   <span className="font-display text-4xl text-gold">BDT {chefSpecialItem.price.toLocaleString()}</span>
                   <Link href="#reserve" className="font-body text-white hover:text-gold uppercase tracking-widest text-sm font-medium border-b border-restaurant-muted hover:border-gold transition-colors pb-1">
@@ -439,7 +439,7 @@ export default function MenuSection() {
               <h2 className="font-display text-4xl lg:text-5xl text-white mb-10">
                 "Wine & Cocktails"
               </h2>
-              
+
               <div className="space-y-6 mb-10">
                 {featuredDrinks.map((drink, i) => (
                   <div key={drink.id} className="group border-b border-restaurant-border/30 pb-4">
@@ -451,13 +451,13 @@ export default function MenuSection() {
                   </div>
                 ))}
               </div>
-              
-              <button onClick={() => window.scrollTo({top:0, behavior:'smooth'})} className="font-body text-gold uppercase tracking-widest text-sm font-medium hover:underline hover:underline-offset-4 transition-all group inline-flex items-center">
+
+              <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="font-body text-gold uppercase tracking-widest text-sm font-medium hover:underline hover:underline-offset-4 transition-all group inline-flex items-center">
                 View Full Drinks List
                 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" />
               </button>
             </AnimateOnScroll>
-            
+
             <AnimateOnScroll className="bg-[#161616] p-10 md:p-14 border border-restaurant-border/20 relative">
               <span className="absolute -top-6 -left-2 text-6xl opacity-20">🍷</span>
               <h3 className="font-display italic text-2xl text-gold mb-6">Sommelier's Note</h3>
@@ -480,7 +480,7 @@ export default function MenuSection() {
             <h2 className="font-display italic text-4xl md:text-5xl text-white mb-10 max-w-3xl mx-auto leading-tight">
               "Our menu changes every season. Follow us to stay updated with culinary innovations."
             </h2>
-            
+
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Button className="bg-gold text-[#0A0A0A] hover:bg-gold-light rounded-none h-14 px-8 font-body uppercase tracking-widest text-sm transition-all w-full sm:w-auto shadow-xl">
                 <Instagram className="mr-2 w-5 h-5" />

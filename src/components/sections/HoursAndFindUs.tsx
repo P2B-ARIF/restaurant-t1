@@ -1,11 +1,11 @@
 "use client";
 
-import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, Clock, CalendarDays } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
-import type { RestaurantInfo } from '@/types'
-import Image from 'next/image'
-import { galleryData } from '@/data/gallery'
+import { Badge } from '@/components/ui/badge';
+import { galleryData } from '@/data/gallery';
+import type { RestaurantInfo } from '@/types';
+import { motion } from 'framer-motion';
+import { CalendarDays, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import Image from 'next/image';
 
 interface Props {
   data: Pick<RestaurantInfo, 'businessHours' | 'address' | 'phone' | 'email'>
@@ -37,13 +37,13 @@ export default function HoursAndFindUs({ data }: Props) {
       {/* Background with modern parallax and blur */}
       <div className="absolute inset-0 z-0">
         <Image
-          src={galleryData[8]?.url || "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=2000"}
+          src={galleryData[8]?.url || "/images/jason-leung-poI7DelFiVA-unsplash.jpg"}
           alt="Restaurant Ambiance"
           fill
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/95 to-[#0A0A0A]/60" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#0A0A0A] via-[#0A0A0A]/95 to-[#0A0A0A]/60" />
       </div>
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 lg:px-8">
@@ -54,7 +54,7 @@ export default function HoursAndFindUs({ data }: Props) {
           viewport={{ once: true, margin: "-100px" }}
           className="bg-[#111111]/60 backdrop-blur-xl border border-[rgba(201,168,76,0.15)] shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.05]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-white/5">
 
             {/* LEFT: HOURS */}
             <div className="p-8 md:p-12 lg:p-16 relative overflow-hidden group">
@@ -80,7 +80,7 @@ export default function HoursAndFindUs({ data }: Props) {
                     <motion.div
                       key={hour.day}
                       variants={itemVariants}
-                      className={`flex justify-between items-center py-3 px-4 rounded-xl transition-colors duration-300 ${isToday ? 'bg-gold/10 border border-gold/20' : 'hover:bg-white/[0.02]'
+                      className={`flex justify-between items-center py-3 px-4 rounded-none transition-colors duration-300 ${isToday ? 'bg-gold/10 border border-gold/20' : 'hover:bg-white/2'
                         }`}
                     >
                       <span className={`font-body text-base tracking-wide ${isToday ? 'text-gold font-medium' : 'text-[#F5F0E8] font-light'
@@ -90,7 +90,7 @@ export default function HoursAndFindUs({ data }: Props) {
                       </span>
 
                       {hour.isClosed ? (
-                        <Badge variant="outline" className="border-red-900/50 bg-red-950/30 text-red-200 text-xs font-normal rounded-md px-3 py-1">
+                        <Badge variant="outline" className="border-red-900/50 bg-red-950/30 text-red-200 text-xs font-normal rounded px-3 py-1">
                           Closed
                         </Badge>
                       ) : (
@@ -106,7 +106,7 @@ export default function HoursAndFindUs({ data }: Props) {
             </div>
 
             {/* RIGHT: FIND US */}
-            <div className="p-8 md:p-12 lg:p-16 bg-gradient-to-br from-transparent to-[#050505]/80 relative overflow-hidden group">
+            <div className="p-8 md:p-12 lg:p-16 bg-linear-to-br from-transparent to-[#050505]/80 relative overflow-hidden group">
               <div className="absolute bottom-0 left-0 w-64 h-64 bg-gold/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 transition-transform duration-700 group-hover:scale-150" />
 
               <motion.div variants={itemVariants} className="flex items-center gap-4 mb-10 relative">
@@ -140,7 +140,7 @@ export default function HoursAndFindUs({ data }: Props) {
                   </div>
                 </motion.div>
 
-                <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
+                <div className="w-full h-px bg-linear-to-r from-transparent via-white/5 to-transparent" />
 
                 {/* Contact grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -175,10 +175,10 @@ export default function HoursAndFindUs({ data }: Props) {
                   </motion.div>
                 </div>
 
-                <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
+                <div className="w-full h-px bg-linear-to-r from-transparent via-white/5 to-transparent" />
 
                 {/* Reservation Hint */}
-                <motion.div variants={itemVariants} className="flex items-center gap-4 bg-white/[0.02] p-4 rounded-xl border border-white/[0.05]">
+                <motion.div variants={itemVariants} className="flex items-center gap-4 bg-white/2 p-4 rounded-none border border-white/5">
                   <CalendarDays className="w-5 h-5 text-restaurant-muted shrink-0" />
                   <p className="text-restaurant-muted font-body font-light text-sm">
                     Planning a visit? We recommend <a href="/reservation" className="text-gold hover:underline underline-offset-4 font-medium">reserving your table</a> in advance.

@@ -1,25 +1,24 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CalendarDays, Camera, Facebook, Instagram, Mail, MapPin, PartyPopper, Phone } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { MapPin, Phone, Mail, Instagram, Facebook, CalendarDays, PartyPopper, Camera } from "lucide-react";
 
-import { restaurantData } from "@/data/restaurant";
 import { galleryData } from "@/data/gallery";
+import { restaurantData } from "@/data/restaurant";
 
-import { SectionLabel } from "@/components/ui/SectionLabel";
-import { GoldDivider } from "@/components/ui/GoldDivider";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { toast } from "sonner";
 import { Card } from "@/components/ui/card";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { toast } from "sonner";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -58,12 +57,12 @@ export default function ContactPage() {
 
   return (
     <div className="bg-restaurant-bg min-h-screen pt-20">
-      
+
       {/* SECTION 1: HERO */}
       <section className="relative h-[50vh] w-full flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src={galleryData[1]?.url || "/placeholder.jpg"}
+            src={galleryData[1]?.url || "/images/jay-wennington-N_Y88TWmGwA-unsplash.jpg"}
             alt="Contact Us"
             fill
             className="object-cover"
@@ -71,7 +70,7 @@ export default function ContactPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/40" />
         </div>
-        
+
         <div className="relative z-10 text-center px-4 mt-12 flex flex-col items-center">
           <AnimateOnScroll>
             <SectionLabel>Contact Us</SectionLabel>
@@ -86,7 +85,7 @@ export default function ContactPage() {
       <section className="py-[100px] relative z-20 -mt-20">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid lg:grid-cols-[55%_45%] gap-8 items-start">
-            
+
             {/* LEFT: FORM */}
             <AnimateOnScroll className="bg-[#111111] p-10 lg:p-14 border border-restaurant-border/20 shadow-2xl relative">
               <h2 className="font-display text-3xl text-white mb-8">Send a Message</h2>
@@ -159,11 +158,11 @@ export default function ContactPage() {
                           </span>
                         </div>
                         <FormControl>
-                          <Textarea 
-                            placeholder="How can we help you?" 
-                            className="bg-[#161616] border-restaurant-border/50 text-white focus-visible:ring-gold rounded-none resize-none min-h-[160px]" 
+                          <Textarea
+                            placeholder="How can we help you?"
+                            className="bg-[#161616] border-restaurant-border/50 text-white focus-visible:ring-gold rounded-none resize-none min-h-[160px]"
                             maxLength={500}
-                            {...field} 
+                            {...field}
                           />
                         </FormControl>
                         <FormMessage className="text-red-400" />
@@ -195,7 +194,7 @@ export default function ContactPage() {
                       {restaurantData.address}
                     </p>
                     <p className="font-body text-xs text-[#A09880] uppercase tracking-widest">
-                      Monday–Friday: 11:00 AM – 11:00 PM<br/>
+                      Monday–Friday: 11:00 AM – 11:00 PM<br />
                       Closed on Sundays
                     </p>
                   </div>
@@ -282,7 +281,7 @@ export default function ContactPage() {
       <section className="py-[120px] bg-[#0A0A0A]">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-6">
-            
+
             <AnimateOnScroll delay={0.1}>
               <div className="border border-restaurant-border/20 p-10 text-center hover:bg-[#111111] transition-colors h-full flex flex-col items-center">
                 <div className="w-16 h-16 bg-gold/5 rounded-full flex items-center justify-center mb-6">

@@ -8,8 +8,8 @@ export const restaurantData: RestaurantInfo = {
   address: "123 Gulshan Avenue, Dhaka 1212",
   email: "reservations@lamaison.com",
   mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14602.70031238631!2d90.40794589999999!3d23.7856677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7a0f70deb73%3A0x30c36498f90fe23!2sGulshan%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1709999999999!5m2!1sen!2sbd",
-  heroImage: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=2000&auto=format&fit=crop",
-  aboutImage: "https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1000&auto=format&fit=crop",
+  heroImage: "/images/dan-gold-E6HjQaB7UEA-unsplash.jpg",
+  aboutImage: "/images/patrick-tomasso-NlcCPeKNmwg-unsplash.jpg",
   established: "2010",
   stats: [
     { value: "14+", label: "Years of Excellence" },

@@ -35,7 +35,7 @@ const config: Config = {
         wide: "0.15em",
       },
       animation: {
-        marquee: "marquee 35s linear infinite",
+        marquee: "marquee 55s linear infinite",
         "fade-up": "fadeUp 0.7s ease forwards",
         shimmer: "shimmer 2s infinite",
       },
