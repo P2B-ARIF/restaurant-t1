@@ -471,8 +471,8 @@ export default function ReservationPage() {
                           {restaurantData.businessHours.slice(0, 3).map((bh, i) => (
                             <li key={i} className="flex justify-between w-full border-b border-restaurant-border/20 pb-1">
                               <span>{bh.day}</span>
-                              <span className={bh.closed ? "text-red-400" : "text-white"}>
-                                {bh.closed ? "Closed" : `${bh.open} - ${bh.close}`}
+                              <span className={bh.isClosed ? "text-red-400" : "text-white"}>
+                                {bh.isClosed ? "Closed" : `${bh.openTime} - ${bh.closeTime}`}
                               </span>
                             </li>
                           ))}

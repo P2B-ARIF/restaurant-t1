@@ -28,12 +28,12 @@ export const restaurantData: RestaurantInfo = {
     { platform: "twitter", url: "#" }
   ],
   businessHours: [
-    { day: "Monday", open: "18:00", close: "23:00", closed: false },
-    { day: "Tuesday", open: "18:00", close: "23:00", closed: false },
-    { day: "Wednesday", open: "18:00", close: "23:00", closed: false },
-    { day: "Thursday", open: "18:00", close: "23:00", closed: false },
-    { day: "Friday", open: "18:00", close: "00:00", closed: false },
-    { day: "Saturday", open: "18:00", close: "00:00", closed: false },
-    { day: "Sunday", open: "12:00", close: "22:00", closed: true }
+    { day: "Monday", openTime: "18:00", closeTime: "23:00", isClosed: false },
+    { day: "Tuesday", openTime: "18:00", closeTime: "23:00", isClosed: false },
+    { day: "Wednesday", openTime: "18:00", closeTime: "23:00", isClosed: false },
+    { day: "Thursday", openTime: "18:00", closeTime: "23:00", isClosed: false },
+    { day: "Friday", openTime: "18:00", closeTime: "00:00", isClosed: false },
+    { day: "Saturday", openTime: "18:00", closeTime: "00:00", isClosed: false },
+    { day: "Sunday", openTime: "", closeTime: "", isClosed: true }
   ]
 };

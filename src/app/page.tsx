@@ -12,6 +12,8 @@ import { galleryData } from "@/data/gallery";
 import { teamData } from "@/data/team";
 import { testimonialsData } from "@/data/testimonials";
 
+import HoursAndFindUs from "@/components/sections/HoursAndFindUs";
+
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { GoldDivider } from "@/components/ui/GoldDivider";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -472,6 +474,16 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* SECTION 9.5: HOURS AND FIND US */}
+      <HoursAndFindUs 
+        data={{
+          businessHours: restaurantData.businessHours,
+          address: restaurantData.address,
+          phone: restaurantData.phone,
+          email: restaurantData.email,
+        }} 
+      />
 
       {/* SECTION 10: INSTAGRAM STRIP */}
       <section className="py-20 bg-restaurant-surface border-t border-restaurant-border/30">

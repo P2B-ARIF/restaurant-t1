@@ -19,9 +19,9 @@ export interface GalleryImage {
 
 export interface BusinessHour {
   day: string;
-  open: string;
-  close: string;
-  closed: boolean;
+  openTime: string;
+  closeTime: string;
+  isClosed: boolean;
 }
 
 export interface TeamMember {
