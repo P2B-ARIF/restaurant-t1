@@ -1,7 +1,12 @@
 "use client";
 
 import HeroSection from "@/components/sections/HeroSection";
-import GallerySection from "./_sections/GallerySection";
+import { GallerySkeleton } from "@/components/skeletons/GallerySkeleton";
+import dynamic from "next/dynamic";
+
+const GallerySection = dynamic(() => import("@/components/sections/GallerySection"), {
+  loading: () => <GallerySkeleton />,
+});
 
 export default function GalleryPage() {
   return (
@@ -10,7 +15,7 @@ export default function GalleryPage() {
       <HeroSection
         title="Gallery"
         subtitle="Visual Stories From Our Kitchen"
-        backgroundImage="/images/anna-pelzer-IGfIGpXnQ4M-unsplash.jpg"
+        backgroundImage={null}
         breadcrumb="Gallery"
       />
 

@@ -40,8 +40,8 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled
-          ? "bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[rgba(201,168,76,0.15)] py-4"
-          : "bg-transparent py-6"
+        ? "bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[rgba(201,168,76,0.15)] py-4"
+        : "bg-transparent py-6"
         }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
@@ -81,8 +81,8 @@ export function Navbar() {
         <div className="hidden lg:block">
           <Link href="/reservation">
             <Button
-              variant="outline"
-              className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-linear-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs h-10 px-6 transition-all duration-300 group"
+              variant="secondary"
+              className="border-[#C9A84C] text-black bg-[#E8C97A] hover:bg-linear-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs h-10 px-6 transition-all duration-300 group"
             >
               <Utensils className="w-4 h-4 mr-2 group-hover:text-black" />
               Reserve a Table

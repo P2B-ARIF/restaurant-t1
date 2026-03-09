@@ -8,8 +8,8 @@ import Link from "next/link";
 interface HeroSectionProps {
     title: string;
     subtitle: string;
-    backgroundImage?: string;
-    breadcrumb?: string;
+    backgroundImage?: string | null;
+    breadcrumb?: string | null;
 }
 
 export default function HeroSection({ title, subtitle, backgroundImage, breadcrumb }: HeroSectionProps) {
@@ -19,8 +19,8 @@ export default function HeroSection({ title, subtitle, backgroundImage, breadcru
     const lastPart = subtitle.split(" ").slice(length).join(" ")
 
     return (
-        <section className="relative h-[50vh] w-full flex items-center justify-center overflow-hidden">
-            <div className="absolute inset-0 z-0">
+        <section className="relative h-[50vh] w-full flex items-center justify-center overflow-hidden mt-4">
+            {backgroundImage && <div className="absolute inset-0 z-0">
                 <Image
                     src={backgroundImage || "/images/jay-wennington-N_Y88TWmGwA-unsplash.jpg"}
                     alt="Contact Us"
@@ -29,7 +29,7 @@ export default function HeroSection({ title, subtitle, backgroundImage, breadcru
                     priority
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-[#0A0A0A] via-[#0A0A0A]/70 to-[#0A0A0A]/40" />
-            </div>
+            </div>}
 
             <div className="relative z-10 text-center px-4 mt-12">
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
