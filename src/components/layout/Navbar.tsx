@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { AnimatePresence, motion } from "framer-motion";
-import { Facebook, Instagram, Menu, Twitter, Utensils, X } from "lucide-react";
+import { Facebook, Heart, Instagram, Menu, Twitter, Utensils, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -78,7 +78,12 @@ export function Navbar() {
         </nav>
 
         {/* Desktop Reserve Button */}
-        <div className="hidden lg:block">
+        <div className="hidden lg:flex items-center gap-4">
+
+          <Link href="/favorites">
+            <Heart className="size-5 text-[#C9A84C]" />
+          </Link>
+
           <Link href="/reservation">
             <Button
               variant="secondary"
@@ -159,6 +164,7 @@ export function Navbar() {
                 transition={{ delay: 0.8 }}
                 className="mt-10 flex flex-col items-center shrink-0"
               >
+
                 <Link href="/reservation" onClick={() => setIsMobileMenuOpen(false)}>
                   <Button
                     variant="outline"

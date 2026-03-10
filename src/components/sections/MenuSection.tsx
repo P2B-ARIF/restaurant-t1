@@ -297,7 +297,7 @@ export default function MenuSection() {
                           {items.map((item) => (
                             viewMode === "grid" ? (
                               // GRID VIEW CARD
-                              <Card key={item.id} className="bg-[#161616] border-transparent hover:border-gold/30 rounded-none overflow-hidden group hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(201,168,76,0.1)] transition-all duration-300 flex flex-col h-[480px]">
+                              <Card key={item.id} className="bg-[#161616] py-0 border-transparent hover:border-gold/30 rounded-none overflow-hidden group hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(201,168,76,0.1)] transition-all duration-300 flex flex-col h-[480px]">
                                 <div className="relative h-52 w-full overflow-hidden shrink-0">
                                   <Image src={item.image} alt={item.name} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
                                   <div className="absolute top-3 left-3 flex gap-2">
@@ -339,7 +339,7 @@ export default function MenuSection() {
                               </Card>
                             ) : (
                               // LIST VIEW CARD
-                              <Card key={item.id} className="bg-[#161616] border-transparent hover:border-gold/30 rounded-none overflow-hidden group hover:translate-x-2 transition-all duration-300 flex flex-row h-32 items-center pr-6">
+                              <Card key={item.id} className="bg-[#161616] py-0 border-transparent hover:border-gold/30 rounded-none overflow-hidden group hover:translate-x-2 transition-all duration-300 flex flex-row h-32 items-center pr-6">
                                 <div className="relative h-full w-32 shrink-0 overflow-hidden">
                                   <Image src={item.image} alt={item.name} fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
                                 </div>

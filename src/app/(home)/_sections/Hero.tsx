@@ -49,7 +49,7 @@ const Hero = () => {
                     className="h-[2px] bg-gold mx-auto mb-8"
                 />
 
-                <h1 className="font-display italic text-white text-5xl md:text-7xl leading-tight mb-8 drop-shadow-lg">
+                <h1 className="font-display italic text-white text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-8 drop-shadow-lg">
                     <motion.span initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.8 }} className="block">
                         "Where Every Meal
                     </motion.span>
@@ -60,7 +60,7 @@ const Hero = () => {
 
                 <motion.p
                     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }}
-                    className="font-body font-light text-lg md:text-xl text-[#A09880] max-w-lg mx-auto mb-12"
+                    className="font-body font-light md:text-lg lg:text-xl text-[#A09880] max-w-lg mx-auto mb-12"
                 >
                     Crafted with passion, served with elegance in the heart of Dhaka.
                 </motion.p>
@@ -69,11 +69,11 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.8 }}
                     className="flex flex-col sm:flex-row items-center justify-center gap-6"
                 >
-                    <Button className="bg-gold text-[#0A0A0A] hover:bg-gold-light rounded-none h-14 px-8 font-body font-medium text-sm tracking-widest uppercase transition-all duration-300 w-full sm:w-auto">
+                    <Button className="bg-gold text-[#0A0A0A] hover:bg-gold-light rounded-none h-13 md:h-14 px-6 md:px-8 font-body font-medium text-sm tracking-widest uppercase transition-all duration-300 w-full sm:w-auto">
                         Explore Menu
                         <ArrowRight className="ml-2 w-4 h-4" />
                     </Button>
-                    <Button variant="outline" className="border-gold text-gold hover:bg-gold/10 hover:text-gold rounded-none h-14 px-8 font-body text-sm tracking-widest uppercase transition-all duration-300 w-full sm:w-auto">
+                    <Button variant="outline" className="border-gold text-gold hover:bg-gold/10 hover:text-gold rounded-none h-13 md:h-14 px-6 md:px-8 font-body text-sm tracking-widest uppercase transition-all duration-300 w-full sm:w-auto">
                         <CalendarDays className="mr-2 w-4 h-4" />
                         Reserve a Table
                     </Button>
