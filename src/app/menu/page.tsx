@@ -11,14 +11,6 @@ const MenuSection = dynamic(() => import("@/components/sections/MenuSection"), {
 export default function MenuPage() {
   return (
     <div className="bg-restaurant-bg min-h-screen pt-20">
-      {/* SECTION 1: HERO */}
-      <HeroSection
-        title="Our Menu"
-        subtitle="Culinary Artistry At Its Finest"
-        backgroundImage={null}
-        breadcrumb="Menu"
-      />
-
       {/* SECTION 2: MENU */}
       <MenuSection />
     </div>

@@ -8,6 +8,8 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import { PreLoader } from "@/components/layout/PreLoader";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { useEffect, useState } from "react";
+import { ReactLenis } from 'lenis/react'
+
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
@@ -28,6 +30,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <ReactLenis root />
       <PreLoader onComplete={() => setLoading(false)} />
       <CustomCursor />
       <ScrollProgress />

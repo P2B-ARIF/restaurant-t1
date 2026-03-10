@@ -26,14 +26,14 @@ const NewIcon = () => <span title="New Item">🆕</span>;
 
 // Checkboxes for Sidebar
 const CustomCheckbox = ({ checked, onChange, label, count }: { checked: boolean, onChange: () => void, label: string, count?: number }) => (
-  <label className="flex items-center gap-3 cursor-pointer group">
-    <div className={`w-4 h-4 rounded-sm border flex items-center justify-center transition-colors ${checked ? 'bg-gold border-gold' : 'border-restaurant-border group-hover:border-gold/50'}`}>
+  <button type="button" onClick={onChange} className="flex items-center gap-3 cursor-pointer group text-left w-full focus:outline-none focus-visible:ring-1 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] rounded-xs">
+    <div className={`w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 transition-colors ${checked ? 'bg-gold border-gold' : 'border-restaurant-border group-hover:border-gold/50'}`}>
       {checked && <div className="w-2 h-2 bg-[#0A0A0A] rounded-sm" />}
     </div>
     <span className={`font-body text-sm transition-colors ${checked ? 'text-white' : 'text-restaurant-muted group-hover:text-gold/80'}`}>
       {label} {count !== undefined && <span className="text-restaurant-faint ml-1">({count})</span>}
     </span>
-  </label>
+  </button>
 );
 
 export default function MenuSection() {
@@ -181,13 +181,16 @@ export default function MenuSection() {
       </section>
 
       {/* SECTION 3: FILTER + MENU GRID */}
-      <section className="py-20">
+      <section className="py-12 border-b border-restaurant-border/20">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row gap-12">
+          <div className="flex flex-col lg:flex-row gap-12 lg:h-[calc(100vh-240px)]">
 
             {/* Sidebar Filters */}
-            <aside className="lg:w-[280px] shrink-0 space-y-12">
-              <div className="sticky top-48 pr-4">
+            <aside className="lg:w-[280px] shrink-0">
+              <div
+                className="lg:h-full overflow-y-auto pr-6 pb-8 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#161616]/50 [&::-webkit-scrollbar-thumb]:bg-gold/30 [&::-webkit-scrollbar-thumb]:hover:bg-gold/50 [&::-webkit-scrollbar-thumb]:rounded-full"
+                data-lenis-prevent="true"
+              >
                 <SectionLabel>Filter By</SectionLabel>
 
                 {/* Categories */}
@@ -250,7 +253,10 @@ export default function MenuSection() {
             </aside>
 
             {/* Menu Content Area */}
-            <div className="flex-1 min-w-0">
+            <div
+              className="flex-1 min-w-0 lg:h-full overflow-y-auto lg:pr-4 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#161616]/50 [&::-webkit-scrollbar-thumb]:bg-gold/30 [&::-webkit-scrollbar-thumb]:hover:bg-gold/50 [&::-webkit-scrollbar-thumb]:rounded-full"
+              data-lenis-prevent="true"
+            >
               <AnimatePresence mode="wait">
                 {filteredItems.length === 0 ? (
                   <motion.div

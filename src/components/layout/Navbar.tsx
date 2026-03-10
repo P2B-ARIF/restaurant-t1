@@ -130,7 +130,7 @@ export function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ type: "tween", duration: 0.4, ease: "easeInOut" }}
-            className="fixed inset-0 bg-[#0A0A0A] z-40 lg:hidden overflow-y-auto"
+            className="fixed inset-0 bg-[#0A0A0A] z-40 lg:hidden overflow-y-auto h-screen"
           >
             <div className="flex flex-col items-center justify-center min-h-dvh pt-28 pb-12 px-4 w-full">
               <nav className="flex flex-col items-center gap-6 sm:gap-8 text-center w-full">

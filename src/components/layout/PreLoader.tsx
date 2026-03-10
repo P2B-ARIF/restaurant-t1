@@ -21,19 +21,19 @@ export function PreLoader({ onComplete }: { onComplete: () => void }) {
         <motion.div
           className="fixed inset-0 z-100 bg-[#0A0A0A] flex items-center justify-center overflow-hidden"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.7, ease: "easeInOut" }}
         >
           {/* Top Half Exit */}
           <motion.div
             className="absolute top-0 left-0 w-full h-1/2 bg-[#0A0A0A] z-101"
             exit={{ y: "-100%" }}
-            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.7, ease: [0.66, 0, 0.24, 1] }}
           />
           {/* Bottom Half Exit */}
           <motion.div
             className="absolute bottom-0 left-0 w-full h-1/2 bg-[#0A0A0A] z-101"
             exit={{ y: "100%" }}
-            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.7, ease: [0.66, 0, 0.24, 1] }}
           />
 
           <div className="relative z-102 flex flex-col items-center">
@@ -41,7 +41,7 @@ export function PreLoader({ onComplete }: { onComplete: () => void }) {
               <motion.span
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.8 }}
+                transition={{ delay: 0.3, duration: 0.7 }}
                 className="font-display italic text-gold text-4xl"
               >
                 La
