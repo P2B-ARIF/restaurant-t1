@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { sanityFetch } from '@/sanity/lib/fetch'
+import { sanityFetch } from "@/sanity/lib/live";
 import { aboutPageQuery, restaurantInfoQuery, teamMembersQuery } from '@/sanity/lib/queries'
 import type { SAboutPageData, SRestaurantInfo, STeamMember } from '@/types/sanity'
 import { urlFor } from '@/sanity/lib/image'
@@ -17,9 +17,8 @@ import AboutHero from "./_sections/AboutHero";
 import { DUMMY_ABOUT_PAGE, DUMMY_INFO } from '@/constants/dummyData'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await sanityFetch<SAboutPageData>({
+  const { data } = await sanityFetch({
     query: aboutPageQuery,
-    tags: ['aboutPage'],
   })
   return {
     title: data?.seo?.metaTitle ?? DUMMY_ABOUT_PAGE.seo?.metaTitle,
@@ -28,10 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const [sanityPage, sanityInfo, team] = await Promise.all([
-    sanityFetch<SAboutPageData>({ query: aboutPageQuery, tags: ['aboutPage'] }),
-    sanityFetch<SRestaurantInfo>({ query: restaurantInfoQuery, tags: ['restaurantInfo'] }),
-    sanityFetch<STeamMember[]>({ query: teamMembersQuery, tags: ['teamMember'] }),
+  const [{ data: sanityPage }, { data: sanityInfo }, { data: team }] = await Promise.all([
+    sanityFetch({ query: aboutPageQuery }),
+    sanityFetch({ query: restaurantInfoQuery }),
+    sanityFetch({ query: teamMembersQuery }),
   ])
 
   const page = sanityPage || DUMMY_ABOUT_PAGE;

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { sanityFetch } from '@/sanity/lib/fetch'
+import { sanityFetch } from "@/sanity/lib/live";
 import { menuPageQuery, menuCategoriesQuery, menuItemsQuery, restaurantInfoQuery } from '@/sanity/lib/queries'
 import type { SMenuPageData, SMenuCategory, SMenuItem, SRestaurantInfo } from '@/types/sanity'
 import { urlFor } from '@/sanity/lib/image'
@@ -8,9 +8,8 @@ import MenuSection from "@/components/sections/MenuSection";
 import MenuHero from "./_sections/MenuHero";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await sanityFetch<SMenuPageData>({
+  const { data } = await sanityFetch({
     query: menuPageQuery,
-    tags: ['menuPage'],
   })
   return {
     title: data?.seo?.metaTitle ?? 'Menu — Verdure Bistro',
@@ -24,11 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function MenuPage() {
-  const [page, categories, items, info] = await Promise.all([
-    sanityFetch<SMenuPageData>({ query: menuPageQuery, tags: ['menuPage'] }),
-    sanityFetch<SMenuCategory[]>({ query: menuCategoriesQuery, tags: ['menuCategory'] }),
-    sanityFetch<SMenuItem[]>({ query: menuItemsQuery, tags: ['menuItem'] }),
-    sanityFetch<SRestaurantInfo>({ query: restaurantInfoQuery, tags: ['restaurantInfo'] }),
+  const [{ data: page }, { data: categories }, { data: items }, { data: info }] = await Promise.all([
+    sanityFetch({ query: menuPageQuery }),
+    sanityFetch({ query: menuCategoriesQuery }),
+    sanityFetch({ query: menuItemsQuery }),
+    sanityFetch({ query: restaurantInfoQuery }),
   ])
 
   if (!page || !categories || !items || !info) return null;

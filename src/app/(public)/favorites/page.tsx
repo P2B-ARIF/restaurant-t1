@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { sanityFetch } from '@/sanity/lib/fetch'
+import { sanityFetch } from "@/sanity/lib/live";
 import { menuCategoriesQuery, menuItemsQuery } from '@/sanity/lib/queries'
 import type { SMenuItem, SMenuCategory } from '@/types/sanity'
 import Image from "next/image";
@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 }
 
 export default async function FavoritesPage() {
-  const [categories, items] = await Promise.all([
-    sanityFetch<SMenuCategory[]>({ query: menuCategoriesQuery, tags: ['menuCategory'] }),
-    sanityFetch<SMenuItem[]>({ query: menuItemsQuery, tags: ['menuItem'] }),
+  const [{ data: categories }, { data: items }] = await Promise.all([
+    sanityFetch({ query: menuCategoriesQuery }),
+    sanityFetch({ query: menuItemsQuery }),
   ])
 
   if (!categories || !items) return null;

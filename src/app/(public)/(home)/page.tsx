@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { sanityFetch } from "@/sanity/lib/fetch";
+import { sanityFetch } from "@/sanity/lib/live";
 import { urlFor } from "@/sanity/lib/image";
 import { homePageQuery, restaurantInfoQuery } from "@/sanity/lib/queries";
 import type { SHomePageData, SRestaurantInfo } from "@/types/sanity";
@@ -20,9 +20,8 @@ import { Button } from "@/components/ui/button";
 import { Facebook, Instagram } from "lucide-react";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await sanityFetch<SHomePageData>({
+  const { data } = await sanityFetch({
     query: homePageQuery,
-    tags: ["homePage"],
   });
   return {
     title: data?.seo?.metaTitle ?? DUMMY_HOME_PAGE.seo?.metaTitle,
@@ -37,12 +36,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [sanityPage, sanityInfo] = await Promise.all([
-    sanityFetch<SHomePageData>({ query: homePageQuery, tags: ["homePage"] }),
-    sanityFetch<SRestaurantInfo>({
-      query: restaurantInfoQuery,
-      tags: ["restaurantInfo"],
-    }),
+  const [{ data: sanityPage }, { data: sanityInfo }] = await Promise.all([
+    sanityFetch({ query: homePageQuery }),
+    sanityFetch({ query: restaurantInfoQuery }),
   ]);
 
   // Merge Sanity data with Dummy fallbacks
@@ -149,10 +145,10 @@ export default async function Home() {
             <SectionLabel>Follow Our Journey</SectionLabel>
             {(() => {
               const insta = info.socialLinks?.find(
-                (s) => s.platform.toLowerCase() === "instagram",
+                (s: any) => s.platform.toLowerCase() === "instagram",
               );
               const fb = info.socialLinks?.find(
-                (s) => s.platform.toLowerCase() === "facebook",
+                (s: any) => s.platform.toLowerCase() === "facebook",
               );
 
               const primaryLink = insta || fb;

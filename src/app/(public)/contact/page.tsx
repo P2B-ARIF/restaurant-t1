@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { sanityFetch } from '@/sanity/lib/fetch'
+import { sanityFetch } from "@/sanity/lib/live";
 import { contactPageQuery, restaurantInfoQuery } from '@/sanity/lib/queries'
 import type { SContactPageData, SRestaurantInfo } from '@/types/sanity'
 import { urlFor } from '@/sanity/lib/image'
@@ -13,9 +13,8 @@ import ContactHero from "./_sections/ContactHero";
 import { DUMMY_CONTACT_PAGE, DUMMY_INFO } from '@/constants/dummyData'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await sanityFetch<SContactPageData>({
+  const { data } = await sanityFetch({
     query: contactPageQuery,
-    tags: ['contactPage'],
   })
   return {
     title: data?.seo?.metaTitle ?? DUMMY_CONTACT_PAGE.seo?.metaTitle,
@@ -24,9 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const [sanityPage, sanityInfo] = await Promise.all([
-    sanityFetch<SContactPageData>({ query: contactPageQuery, tags: ['contactPage'] }),
-    sanityFetch<SRestaurantInfo>({ query: restaurantInfoQuery, tags: ['restaurantInfo'] }),
+  const [{ data: sanityPage }, { data: sanityInfo }] = await Promise.all([
+    sanityFetch({ query: contactPageQuery }),
+    sanityFetch({ query: restaurantInfoQuery }),
   ])
 
   const page = sanityPage || DUMMY_CONTACT_PAGE;

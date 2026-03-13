@@ -1,9 +1,9 @@
 import { Toaster } from "@/components/ui/sonner";
 import { ClientLayout } from "@/components/layout/ClientLayout";
-import { sanityFetch } from "@/sanity/lib/fetch";
+import { sanityFetch } from "@/sanity/lib/live";
 import { restaurantInfoQuery } from "@/sanity/lib/queries";
 import type { SRestaurantInfo } from "@/types/sanity";
-import { SanityLive } from "@/sanity/lib/live";
+import { VisualEditing } from "next-sanity/visual-editing";
 import { draftMode } from "next/headers";
 import { DisableDraftMode } from "@/lib/DisableDraftMode";
 
@@ -12,9 +12,8 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const info = await sanityFetch<SRestaurantInfo>({
+  const { data: info } = await sanityFetch({
     query: restaurantInfoQuery,
-    tags: ["restaurantInfo"],
   });
 
   if (!info) {
@@ -37,7 +36,6 @@ export default async function RootLayout({
 
   return (
     <>
-      <SanityLive />
       <ClientLayout info={info}>{children}</ClientLayout>
       <Toaster />
       {(await draftMode()).isEnabled && (

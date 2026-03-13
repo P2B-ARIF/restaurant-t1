@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { sanityFetch } from '@/sanity/lib/fetch'
+import { sanityFetch } from "@/sanity/lib/live";
 import { reservationPageQuery, restaurantInfoQuery } from '@/sanity/lib/queries'
 import type { SReservationPageData, SRestaurantInfo } from '@/types/sanity'
 import { urlFor } from '@/sanity/lib/image'
@@ -11,9 +11,8 @@ import ReservationHero from "./_sections/ReservationHero";
 import { DUMMY_RESERVATION_PAGE, DUMMY_INFO } from '@/constants/dummyData'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await sanityFetch<SReservationPageData>({
+  const { data } = await sanityFetch({
     query: reservationPageQuery,
-    tags: ['reservationPage'],
   })
   return {
     title: data?.seo?.metaTitle ?? DUMMY_RESERVATION_PAGE.seo?.metaTitle,
@@ -22,9 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ReservationPage() {
-  const [sanityPage, sanityInfo] = await Promise.all([
-    sanityFetch<SReservationPageData>({ query: reservationPageQuery, tags: ['reservationPage'] }),
-    sanityFetch<SRestaurantInfo>({ query: restaurantInfoQuery, tags: ['restaurantInfo'] }),
+  const [{ data: sanityPage }, { data: sanityInfo }] = await Promise.all([
+    sanityFetch({ query: reservationPageQuery }),
+    sanityFetch({ query: restaurantInfoQuery }),
   ])
 
   const page = sanityPage || DUMMY_RESERVATION_PAGE;

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { sanityFetch } from '@/sanity/lib/fetch'
+import { sanityFetch } from "@/sanity/lib/live";
 import { galleryPageQuery, galleryImagesQuery } from '@/sanity/lib/queries'
 import type { SGalleryPageData, SGalleryImage } from '@/types/sanity'
 import { urlFor } from '@/sanity/lib/image'
@@ -10,9 +10,8 @@ import GalleryHero from "./_sections/GalleryHero";
 import { DUMMY_GALLERY_PAGE } from '@/constants/dummyData'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await sanityFetch<SGalleryPageData>({
+  const { data } = await sanityFetch({
     query: galleryPageQuery,
-    tags: ['galleryPage'],
   })
   return {
     title: data?.seo?.metaTitle ?? DUMMY_GALLERY_PAGE.seo?.metaTitle,
@@ -21,9 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function GalleryPage() {
-  const [sanityPage, images] = await Promise.all([
-    sanityFetch<SGalleryPageData>({ query: galleryPageQuery, tags: ['galleryPage'] }),
-    sanityFetch<SGalleryImage[]>({ query: galleryImagesQuery, tags: ['galleryImage'] }),
+  const [{ data: sanityPage }, { data: images }] = await Promise.all([
+    sanityFetch({ query: galleryPageQuery }),
+    sanityFetch({ query: galleryImagesQuery }),
   ])
 
   const page = sanityPage || DUMMY_GALLERY_PAGE;
