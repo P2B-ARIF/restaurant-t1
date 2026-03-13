@@ -8,11 +8,16 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import { PreLoader } from "@/components/layout/PreLoader";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { useEffect, useState } from "react";
-import { ReactLenis } from 'lenis/react'
+import { ReactLenis } from "lenis/react";
 import type { SRestaurantInfo } from "@/types/sanity";
 
-
-export function ClientLayout({ children, info }: { children: React.ReactNode, info: SRestaurantInfo }) {
+export function ClientLayout({
+  children,
+  info,
+}: {
+  children: React.ReactNode;
+  info: SRestaurantInfo;
+}) {
   const [loading, setLoading] = useState(true);
 
   // Disable scroll while preloader is active

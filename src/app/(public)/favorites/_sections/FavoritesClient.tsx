@@ -57,26 +57,6 @@ export default function FavoritesClient({
     setIsLoaded(true);
   }, []);
 
-  //   const toggleFavorite = (item: SMenuItem) => {
-  //     let currentFavorites = [...favorites];
-  //     const id = item._id;
-
-  //     if (currentFavorites.includes(id)) {
-  //       currentFavorites = currentFavorites.filter((f) => f !== id);
-  //       toast.error(`${item.name} removed from favorites`);
-  //     } else {
-  //       currentFavorites.push(id);
-  //       toast.success(`${item.name} added to favorites!`);
-  //     }
-
-  //     setFavorites(currentFavorites);
-  //     const fullItemsToSave = initialItems.filter((i) =>
-  //       currentFavorites.includes(i._id),
-  //     );
-  //     localStorage.setItem("carts", JSON.stringify(fullItemsToSave));
-  //     window.dispatchEvent(new Event("wishlist-updated"));
-  //   };
-
   const favoriteItems = useMemo(() => {
     if (!isLoaded) return [];
     return initialItems.filter((item) => wishlist.includes(item._id));

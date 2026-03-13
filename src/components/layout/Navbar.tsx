@@ -11,6 +11,7 @@ import {
   Utensils,
   X,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -75,7 +76,14 @@ export function Navbar() {
           className="flex flex-col z-50"
           onClick={() => setIsMobileMenuOpen(false)}
         >
-          <div className="flex items-baseline">
+          <Image
+            src="/logo/logo.png"
+            alt="Logo"
+            width={100}
+            height={100}
+            className="h-12 object-contain"
+          />
+          {/* <div className="flex items-baseline">
             <span className="font-display italic text-[#C9A84C] text-[28px] mr-1">
               La
             </span>
@@ -83,7 +91,7 @@ export function Navbar() {
           </div>
           <span className="text-[#8A6F2E] text-xs tracking-luxury uppercase -mt-1">
             Fine Dining Experience
-          </span>
+          </span> */}
         </Link>
 
         {/* Desktop Nav */}

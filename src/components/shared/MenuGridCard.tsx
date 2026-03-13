@@ -6,9 +6,13 @@ import { toast } from "sonner";
 import { Card } from "../ui/card";
 
 // Helper components for dietary icons
-const VegIcon = () => <span title="Vegetarian">🌿</span>;
+const VeganIcon = () => <span title="Vegan">🌱</span>;
+const VegIcon = () => <span title="Vegetarian">🥗</span>;
 const SpicyIcon = () => <span title="Spicy">🌶️</span>;
-const ChefSpecialIcon = () => <span title="Chef's Special">⭐</span>;
+const ChefSpecialIcon = () => <span title="Chef's Special">👨‍🍳</span>;
+const SeasonalIcon = () => <span title="Seasonal">✨</span>;
+const NewIcon = () => <span title="New">🆕</span>;
+const SignatureIcon = () => <span title="Signature">⭐</span>;
 
 export const MenuGridCard = ({
   item,
@@ -81,11 +85,14 @@ export const MenuGridCard = ({
         <div className="w-full h-px bg-restaurant-border/30 mb-4" />
 
         <div className="flex justify-between items-center">
-          <div className="flex gap-3">
-            {(item.tags?.includes("vegan") ||
-              item.tags?.includes("vegetarian")) && <VegIcon />}
+          <div className="flex gap-2">
+            {item.tags?.includes("vegan") && <VeganIcon />}
+            {item.tags?.includes("vegetarian") && <VegIcon />}
             {item.tags?.includes("spicy") && <SpicyIcon />}
             {item.tags?.includes("chefs-special") && <ChefSpecialIcon />}
+            {item.tags?.includes("seasonal") && <SeasonalIcon />}
+            {item.tags?.includes("new") && <NewIcon />}
+            {item.tags?.includes("signature") && <SignatureIcon />}
             {item.featured && <ChefSpecialIcon />}
           </div>
           <div className="flex items-center gap-5">

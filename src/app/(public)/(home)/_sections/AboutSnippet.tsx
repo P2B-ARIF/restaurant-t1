@@ -77,7 +77,7 @@ const AboutSnippet = ({ data }: AboutSnippetProps) => {
             </div>
 
             <Link
-              href="/team"
+              href="/about"
               className="font-body text-gold uppercase tracking-widest text-sm font-medium hover:underline hover:underline-offset-4 transition-all group inline-flex items-center"
             >
               {data.btnText}

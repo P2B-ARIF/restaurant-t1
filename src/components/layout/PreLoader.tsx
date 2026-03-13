@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export function PreLoader({ onComplete }: { onComplete: () => void }) {
@@ -37,24 +38,20 @@ export function PreLoader({ onComplete }: { onComplete: () => void }) {
           />
 
           <div className="relative z-102 flex flex-col items-center">
-            <div className="flex items-baseline gap-2 mb-2">
-              <motion.span
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.7 }}
-                className="font-display italic text-gold text-4xl"
-              >
-                La
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.8 }}
-                className="font-display text-white text-4xl"
-              >
-                Maison
-              </motion.span>
-            </div>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+              className="flex items-baseline gap-2 mb-2"
+            >
+              <Image
+                src="/logo/logo.png"
+                alt="Logo"
+                width={100}
+                height={100}
+                className="h-12 object-contain"
+              />
+            </motion.div>
 
             <motion.div
               initial={{ width: 0 }}

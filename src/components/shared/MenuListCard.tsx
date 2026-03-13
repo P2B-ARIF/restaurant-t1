@@ -5,6 +5,14 @@ import { SMenuItem } from "@/types/sanity";
 import { Heart } from "lucide-react";
 import { toast } from "sonner";
 
+const VeganIcon = () => <span title="Vegan">🌱</span>;
+const VegIcon = () => <span title="Vegetarian">🥗</span>;
+const SpicyIcon = () => <span title="Spicy">🌶️</span>;
+const ChefSpecialIcon = () => <span title="Chef's Special">👨‍🍳</span>;
+const SeasonalIcon = () => <span title="Seasonal">✨</span>;
+const NewIcon = () => <span title="New">🆕</span>;
+const SignatureIcon = () => <span title="Signature">⭐</span>;
+
 export const MenuListCard = ({
   item,
   wishlist,
@@ -59,6 +67,17 @@ export const MenuListCard = ({
             ))}
           </div>
         )}
+
+        <div className="flex gap-2 mt-2">
+          {item.tags?.includes("vegan") && <VeganIcon />}
+          {item.tags?.includes("vegetarian") && <VegIcon />}
+          {item.tags?.includes("spicy") && <SpicyIcon />}
+          {item.tags?.includes("chefs-special") && <ChefSpecialIcon />}
+          {item.tags?.includes("seasonal") && <SeasonalIcon />}
+          {item.tags?.includes("new") && <NewIcon />}
+          {item.tags?.includes("signature") && <SignatureIcon />}
+          {item.featured && <ChefSpecialIcon />}
+        </div>
       </div>
       <div className="flex items-center gap-6 shrink-0">
         <span className="font-display text-xl text-gold w-24 text-right">

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { urlFor } from "@/sanity/lib/image";
 import type {
   SMenuCategory,
@@ -27,6 +27,8 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Slider } from "@/components/ui/slider";
+import { MenuListCard } from "../shared/MenuListCard";
+import { MenuGridCard } from "../shared/MenuGridCard";
 
 // --- Helper Components ---
 const VegIcon = () => <span title="Vegetarian">🌿</span>;
@@ -87,7 +89,14 @@ export default function MenuSection({
   const [priceRange, setPriceRange] = useState<number[]>([0, 10000]); // Broader default
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-  const [favorites, setFavorites] = useState<string[]>([]);
+
+  const [wishlist, setWishlist] = useState<string[]>([]);
+
+  useEffect(() => {
+    const savedCarts = JSON.parse(localStorage.getItem("carts") || "[]");
+    const ids = savedCarts.map((item: any) => item._id);
+    setWishlist(ids);
+  }, []);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: items.length };
@@ -135,12 +144,6 @@ export default function MenuSection({
     });
     return groups;
   }, [filteredItems]);
-
-  const toggleFavorite = (id: string) => {
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id],
-    );
-  };
 
   const toggleTag = (tag: string) => {
     setActiveTags((prev) =>
@@ -206,9 +209,9 @@ export default function MenuSection({
       {/* SECTION 3: FILTER + MENU GRID */}
       <section className="py-12 border-b border-restaurant-border/20">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row gap-12 lg:h-[calc(100vh-240px)]">
+          <div className="flex flex-col lg:flex-row gap-12">
             <aside className="lg:w-[280px] shrink-0">
-              <div className="lg:h-full overflow-y-auto pr-6 pb-8 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#161616]/50 [&::-webkit-scrollbar-thumb]:bg-gold/30 [&::-webkit-scrollbar-thumb]:hover:bg-gold/50 [&::-webkit-scrollbar-thumb]:rounded-full">
+              <div className="lg:sticky lg:top-46 lg:max-h-[calc(100vh-200px)] lg:overflow-y-auto pr-6 pb-8 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#161616]/50 [&::-webkit-scrollbar-thumb]:bg-gold/30 [&::-webkit-scrollbar-thumb]:hover:bg-gold/50 [&::-webkit-scrollbar-thumb]:rounded-full">
                 <SectionLabel>Filter By</SectionLabel>
                 <div className="mb-8">
                   <h4 className="font-display text-white text-xl mb-4">
@@ -274,7 +277,7 @@ export default function MenuSection({
               </div>
             </aside>
 
-            <div className="flex-1 min-w-0 lg:h-full overflow-y-auto lg:pr-4 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#161616]/50 [&::-webkit-scrollbar-thumb]:bg-gold/30 [&::-webkit-scrollbar-thumb]:hover:bg-gold/50 [&::-webkit-scrollbar-thumb]:rounded-full">
+            <div className="flex-1 min-w-0">
               <AnimatePresence mode="wait">
                 {filteredItems.length === 0 ? (
                   <div className="flex flex-col items-center justify-center h-[400px] bg-[#111111] border border-restaurant-border/20 text-center p-8">
@@ -318,95 +321,19 @@ export default function MenuSection({
                         >
                           {items.map((item) =>
                             viewMode === "grid" ? (
-                              <Card
+                              <MenuGridCard
                                 key={item._id}
-                                className="bg-[#161616] py-0 border-transparent hover:border-gold/30 rounded-none overflow-hidden group hover:-translate-y-1 transition-all flex flex-col h-[480px]"
-                              >
-                                <div className="relative h-52 w-full overflow-hidden shrink-0">
-                                  <Image
-                                    src={urlFor(item.image)
-                                      .width(400)
-                                      .height(300)
-                                      .url()}
-                                    alt={item.name}
-                                    fill
-                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                  />
-                                </div>
-                                <div className="p-5 flex flex-col grow">
-                                  <div className="flex justify-between items-start mb-3">
-                                    <span className="font-display text-xl text-gold">
-                                      ৳{(item.price ?? 0).toLocaleString()}
-                                    </span>
-                                  </div>
-                                  <h3 className="font-display text-xl text-white mb-2 line-clamp-1">
-                                    {item.name ?? "Untitled Dish"}
-                                  </h3>
-                                  <p className="font-body text-sm font-light text-[#A09880] leading-relaxed line-clamp-2 mb-4 grow">
-                                    {item.description ??
-                                      "No description available."}
-                                  </p>
-                                  <div className="w-full h-px bg-restaurant-border/30 mb-4" />
-                                  <div className="flex justify-between items-center">
-                                    <div className="flex gap-3 text-lg">
-                                      {item.tags?.includes("veg") && (
-                                        <VegIcon />
-                                      )}
-                                      {item.tags?.includes("spicy") && (
-                                        <SpicyIcon />
-                                      )}
-                                      {item.featured && <ChefSpecialIcon />}
-                                    </div>
-                                    <button
-                                      onClick={() => toggleFavorite(item._id)}
-                                      className={`text-restaurant-muted hover:text-gold transition-colors ${favorites.includes(item._id) ? "text-gold" : ""}`}
-                                    >
-                                      <Heart
-                                        className={`w-5 h-5 ${favorites.includes(item._id) ? "fill-gold" : ""}`}
-                                      />
-                                    </button>
-                                  </div>
-                                </div>
-                              </Card>
+                                item={item}
+                                wishlist={wishlist}
+                                setWishlist={setWishlist}
+                              />
                             ) : (
-                              <Card
+                              <MenuListCard
                                 key={item._id}
-                                className="bg-[#161616] py-0 border-transparent hover:border-gold/30 rounded-none overflow-hidden group hover:translate-x-2 transition-all flex flex-row h-32 items-center pr-6"
-                              >
-                                <div className="relative h-full w-32 shrink-0 overflow-hidden">
-                                  <Image
-                                    src={urlFor(item.image)
-                                      .width(200)
-                                      .height(200)
-                                      .url()}
-                                    alt={item.name}
-                                    fill
-                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                  />
-                                </div>
-                                <div className="p-4 flex flex-col justify-center grow min-w-0 pr-6">
-                                  <h3 className="font-display text-xl text-white mb-1 truncate">
-                                    {item.name ?? "Untitled Dish"}
-                                  </h3>
-                                  <p className="font-body text-sm font-light text-[#A09880] truncate">
-                                    {item.description ??
-                                      "No description available."}
-                                  </p>
-                                </div>
-                                <div className="flex items-center gap-6 shrink-0">
-                                  <span className="font-display text-xl text-gold w-24 text-right">
-                                    ৳{(item.price ?? 0).toLocaleString()}
-                                  </span>
-                                  <button
-                                    onClick={() => toggleFavorite(item._id)}
-                                    className="text-restaurant-muted hover:text-gold transition-colors"
-                                  >
-                                    <Heart
-                                      className={`w-5 h-5 ${favorites.includes(item._id) ? "fill-gold text-gold" : ""}`}
-                                    />
-                                  </button>
-                                </div>
-                              </Card>
+                                item={item}
+                                wishlist={wishlist}
+                                setWishlist={setWishlist}
+                              />
                             ),
                           )}
                         </div>
