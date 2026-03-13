@@ -1,12 +1,18 @@
 "use client";
 
-import { restaurantData } from "@/data/restaurant";
+import type { SRestaurantInfo } from "@/types/sanity";
 
-export default function Map() {
+interface MapProps {
+  info: SRestaurantInfo;
+}
+
+export default function Map({ info }: MapProps) {
+  if (!info.mapEmbedUrl) return null;
+
   return (
     <section className="relative w-full h-[450px] border-y border-gold/20">
       <iframe
-        src={restaurantData.mapEmbedUrl}
+        src={info.mapEmbedUrl}
         width="100%"
         height="100%"
         style={{ border: 0, filter: "grayscale(100%) invert(85%) contrast(95%)" }}

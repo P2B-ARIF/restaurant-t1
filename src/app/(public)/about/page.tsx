@@ -1,6 +1,10 @@
-"use client";
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { sanityFetch } from '@/sanity/lib/fetch'
+import { aboutPageQuery, restaurantInfoQuery, teamMembersQuery } from '@/sanity/lib/queries'
+import type { SAboutPageData, SRestaurantInfo, STeamMember } from '@/types/sanity'
+import { urlFor } from '@/sanity/lib/image'
 
-import HeroSection from "@/components/sections/HeroSection";
 import ChefProfile from "./_sections/ChefProfile";
 import CTA from "./_sections/CTA";
 import Philosophy from "./_sections/Philosophy";
@@ -8,39 +12,56 @@ import RestaurantStory from "./_sections/RestaurantStory";
 import StatsBanner from "./_sections/StatsBanner";
 import TeamSection from "./_sections/TeamSection";
 import Timeline from "./_sections/Timeline";
+import AboutHero from "./_sections/AboutHero";
 
-export default function AboutPage() {
+import { DUMMY_ABOUT_PAGE, DUMMY_INFO } from '@/constants/dummyData'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await sanityFetch<SAboutPageData>({
+    query: aboutPageQuery,
+    tags: ['aboutPage'],
+  })
+  return {
+    title: data?.seo?.metaTitle ?? DUMMY_ABOUT_PAGE.seo?.metaTitle,
+    description: data?.seo?.metaDescription ?? DUMMY_ABOUT_PAGE.seo?.metaDescription,
+  }
+}
+
+export default async function AboutPage() {
+  const [sanityPage, sanityInfo, team] = await Promise.all([
+    sanityFetch<SAboutPageData>({ query: aboutPageQuery, tags: ['aboutPage'] }),
+    sanityFetch<SRestaurantInfo>({ query: restaurantInfoQuery, tags: ['restaurantInfo'] }),
+    sanityFetch<STeamMember[]>({ query: teamMembersQuery, tags: ['teamMember'] }),
+  ])
+
+  const page = sanityPage || DUMMY_ABOUT_PAGE;
+  const info = sanityInfo || DUMMY_INFO;
+
   return (
-    <div className="bg-restaurant-bg min-h-screen pt-20">
+    <div className="bg-restaurant-bg min-h-screen">
       {/* SECTION 1: PAGE HERO */}
-      <HeroSection
-        title="About Us"
-        subtitle="Our Story, Our Passion, Our People"
-        backgroundImage="/images/jay-wennington-N_Y88TWmGwA-unsplash.jpg"
-        breadcrumb="About"
-      />
-
+      <AboutHero hero={page.hero} />
 
       {/* SECTION 2: RESTAURANT STORY */}
-      <RestaurantStory />
+      <RestaurantStory data={page.storySection} />
 
       {/* SECTION 3: STATS BANNER */}
-      <StatsBanner />
+      <StatsBanner stats={info.stats} />
 
       {/* SECTION 4: MEET THE TEAM */}
-      <TeamSection />
+      <TeamSection members={team || []} />
 
       {/* SECTION 5: OUR VALUES / PHILOSOPHY */}
-      <Philosophy />
+      <Philosophy data={page.philosophySection} />
 
       {/* SECTION 6: CHEF'S PROFILE — FEATURED */}
-      <ChefProfile />
+      <ChefProfile chef={page.featuredChef} />
 
       {/* SECTION 7: TIMELINE — RESTAURANT HISTORY */}
-      <Timeline />
+      <Timeline data={page.timeline} />
 
       {/* SECTION 8: CTA — Book a Table */}
-      <CTA />
+      <CTA data={page.cta} />
     </div>
   );
 }

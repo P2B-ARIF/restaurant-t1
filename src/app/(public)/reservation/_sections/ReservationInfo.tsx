@@ -2,10 +2,15 @@
 
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { restaurantData } from "@/data/restaurant";
 import { Clock, CreditCard, MapPin, Phone } from "lucide-react";
+import type { SReservationPageData, SRestaurantInfo } from "@/types/sanity";
 
-export default function ReservationInfo() {
+interface ReservationInfoProps {
+  pageData: SReservationPageData;
+  info: SRestaurantInfo;
+}
+
+export default function ReservationInfo({ pageData, info }: ReservationInfoProps) {
   return (
     <div className="space-y-8">
       {/* Restaurant Info Card */}
@@ -18,7 +23,7 @@ export default function ReservationInfo() {
               <MapPin className="w-5 h-5 text-gold mt-1 shrink-0" />
               <div>
                 <p className="text-white font-medium mb-1">Location</p>
-                <p className="text-restaurant-muted text-sm">{restaurantData.address}</p>
+                <p className="text-restaurant-muted text-sm">{info.address}</p>
               </div>
             </div>
 
@@ -26,19 +31,22 @@ export default function ReservationInfo() {
               <Phone className="w-5 h-5 text-gold mt-1 shrink-0" />
               <div>
                 <p className="text-white font-medium mb-1">Contact</p>
-                <p className="text-restaurant-muted text-sm">{restaurantData.phone}</p>
+                <p className="text-restaurant-muted text-sm">{info.phone}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
               <Clock className="w-5 h-5 text-gold mt-1 shrink-0" />
               <div>
-                <p className="text-white font-medium mb-1">Hours</p>
-                <p className="text-restaurant-muted text-sm">
-                  Tuesday - Saturday: 11:00 AM - 11:00 PM<br />
-                  Sunday: Closed<br />
-                  Monday: Closed
-                </p>
+                <p className="text-white font-medium mb-1">Business Hours</p>
+                <div className="text-restaurant-muted text-sm space-y-1">
+                  {info.businessHours.map((bh, i) => (
+                    <div key={i} className="flex justify-between gap-4">
+                      <span>{bh.day}:</span>
+                      <span>{bh.isClosed ? 'Closed' : `${bh.openTime} - ${bh.closeTime}`}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -54,10 +62,8 @@ export default function ReservationInfo() {
             <div className="flex items-start gap-4">
               <CreditCard className="w-5 h-5 text-gold mt-1 shrink-0" />
               <div>
-                <p className="text-white font-medium mb-1">Payment</p>
-                <p className="text-restaurant-muted text-sm">
-                  No payment required for reservations under 6 guests. For parties of 6 or more, a credit card hold is required.
-                </p>
+                <p className="text-white font-medium mb-1">Group Bookings</p>
+                <p className="text-restaurant-muted text-sm">{info.largeGroupNote}</p>
               </div>
             </div>
 
@@ -65,9 +71,7 @@ export default function ReservationInfo() {
               <Clock className="w-5 h-5 text-gold mt-1 shrink-0" />
               <div>
                 <p className="text-white font-medium mb-1">Cancellation</p>
-                <p className="text-restaurant-muted text-sm">
-                  Free cancellation up to 4 hours before your reservation time. Late cancellations may incur a fee.
-                </p>
+                <p className="text-restaurant-muted text-sm">{info.cancellationPolicy}</p>
               </div>
             </div>
           </div>
@@ -75,49 +79,26 @@ export default function ReservationInfo() {
       </AnimateOnScroll>
 
       {/* FAQ Accordion */}
-      <AnimateOnScroll delay={0.4}>
-        <div className="bg-[#111111] p-8 lg:p-10 border border-restaurant-border/20">
-          <h3 className="font-display text-2xl text-white mb-6">Frequently Asked Questions</h3>
+      {pageData.faq && pageData.faq.length > 0 && (
+        <AnimateOnScroll delay={0.4}>
+          <div className="bg-[#111111] p-8 lg:p-10 border border-restaurant-border/20">
+            <h3 className="font-display text-2xl text-white mb-6">Frequently Asked Questions</h3>
 
-          <Accordion className="space-y-4">
-            <AccordionItem value="item-1" className="border-restaurant-border/20">
-              <AccordionTrigger className="text-white hover:text-gold">
-                Can I modify my reservation?
-              </AccordionTrigger>
-              <AccordionContent className="text-restaurant-muted">
-                Yes, you can modify your reservation up to 4 hours before your scheduled time. Please call us directly for any changes.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="item-2" className="border-restaurant-border/20">
-              <AccordionTrigger className="text-white hover:text-gold">
-                Do you accommodate dietary restrictions?
-              </AccordionTrigger>
-              <AccordionContent className="text-restaurant-muted">
-                Absolutely! Please mention any dietary restrictions or allergies in the special requests field when making your reservation.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="item-3" className="border-restaurant-border/20">
-              <AccordionTrigger className="text-white hover:text-gold">
-                Is there a dress code?
-              </AccordionTrigger>
-              <AccordionContent className="text-restaurant-muted">
-                We recommend smart casual attire. For dinner service, we suggest business casual or formal wear.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="item-4" className="border-restaurant-border/20">
-              <AccordionTrigger className="text-white hover:text-gold">
-                What if I'm running late?
-              </AccordionTrigger>
-              <AccordionContent className="text-restaurant-muted">
-                We hold reservations for 15 minutes past the scheduled time. If you're running late, please call us and we'll do our best to accommodate you.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </div>
-      </AnimateOnScroll>
+            <Accordion className="space-y-4">
+              {pageData.faq.map((item, i) => (
+                <AccordionItem key={i} value={`item-${i}`} className="border-restaurant-border/20">
+                  <AccordionTrigger className="text-white hover:text-gold text-left">
+                    {item.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-restaurant-muted">
+                    {item.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </AnimateOnScroll>
+      )}
     </div>
   );
 }

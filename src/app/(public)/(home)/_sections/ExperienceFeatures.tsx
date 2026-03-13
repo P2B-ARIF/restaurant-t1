@@ -2,38 +2,46 @@
 
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import type { SFeatureItem } from "@/types/sanity";
 
-const ExperienceFeatures = () => {
-    return (
-        <section className="py-[120px] bg-restaurant-bg border-y border-restaurant-border/20">
-            <div className="container mx-auto px-4">
-                <AnimateOnScroll>
-                    <SectionHeader
-                        label="The La Maison Experience"
-                        title="&quot;Why Guests Love Us&quot;"
-                    />
-                </AnimateOnScroll>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pt-8">
-                    {[
-                        { title: "Farm to Table", desc: "Fresh, locally sourced organic ingredients daily.", icon: "\uD83C\uDF3F" },
-                        { title: "Master Chefs", desc: "Culinary experts with global Michelin experience.", icon: "\uD83D\uDC68\u200D\uD83C\uDF73" },
-                        { title: "Fine Wine", desc: "Award-winning cellar with rare global vintages.", icon: "\uD83C\uDF77" },
-                        { title: "Live Music", desc: "Classic piano melodies setting the perfect mood.", icon: "\uD83C\uDFB9" }
-                    ].map((feat, i) => (
-                        <AnimateOnScroll key={i} className="text-center group">
-                            <div className="w-24 h-24 mx-auto bg-restaurant-surface rounded-full flex items-center justify-center border border-restaurant-border/50 group-hover:border-gold group-hover:shadow-[0_0_30px_rgba(201,168,76,0.15)] transition-all duration-500 mb-8">
-                                <span className="text-4xl grayscale group-hover:grayscale-0 transition-all duration-500">{feat.icon}</span>
-                            </div>
-                            <h3 className="font-display text-2xl text-white mb-4">{feat.title}</h3>
-                            <div className="w-12 h-px bg-gold mx-auto mb-4 opacity-50 group-hover:opacity-100 transition-opacity" />
-                            <p className="font-body text-sm font-light text-restaurant-muted">{feat.desc}</p>
-                        </AnimateOnScroll>
-                    ))}
-                </div>
-            </div>
-        </section>
-    )
+interface ExperienceFeaturesProps {
+  features: SFeatureItem[];
 }
 
-export default ExperienceFeatures
+const ExperienceFeatures = ({ features }: ExperienceFeaturesProps) => {
+  return (
+    <section className="py-[120px] bg-restaurant-bg border-y border-restaurant-border/20">
+      <div className="container mx-auto px-4">
+        <AnimateOnScroll>
+          <SectionHeader
+            label="The Verdure Experience"
+            title='"Why Guests Love Us"'
+          />
+        </AnimateOnScroll>
+
+        {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pt-8"> */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:flex lg:justify-center gap-12 pt-8">
+          {features.map((feat, i) => (
+            // <AnimateOnScroll key={i} className="text-center group">
+            <AnimateOnScroll key={i} className="text-center group lg:w-1/4">
+              <div className="relative mb-8">
+                <span className="text-gold/20 font-display font-black text-7xl group-hover:text-gold/40 transition-colors duration-500">
+                  {feat.number}
+                </span>
+              </div>
+              <h3 className="font-display text-2xl text-white mb-4">
+                {feat.title}
+              </h3>
+              <div className="w-12 h-px bg-gold mx-auto mb-4 opacity-50 group-hover:opacity-100 transition-opacity" />
+              <p className="font-body text-sm font-light text-restaurant-muted leading-relaxed">
+                {feat.description}
+              </p>
+            </AnimateOnScroll>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ExperienceFeatures;

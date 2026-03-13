@@ -2,7 +2,15 @@
 
 import { Button } from "@/components/ui/button";
 import { AnimatePresence, motion } from "framer-motion";
-import { Facebook, Heart, Instagram, Menu, Twitter, Utensils, X } from "lucide-react";
+import {
+  Facebook,
+  Heart,
+  Instagram,
+  Menu,
+  Twitter,
+  Utensils,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -19,6 +27,21 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const [wishlistCount, setWishlistCount] = useState(0);
+
+  useEffect(() => {
+    const updateCount = () => {
+      const carts = JSON.parse(localStorage.getItem("carts") || "[]");
+      setWishlistCount(carts.length);
+    };
+    updateCount();
+    window.addEventListener("wishlist-updated", updateCount);
+    window.addEventListener("storage", updateCount);
+    return () => {
+      window.removeEventListener("wishlist-updated", updateCount);
+      window.removeEventListener("storage", updateCount);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,16 +62,23 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled
-        ? "bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[rgba(201,168,76,0.15)] py-4"
-        : "bg-transparent py-6"
-        }`}
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[rgba(201,168,76,0.15)] py-4"
+          : "bg-transparent py-6"
+      }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex flex-col z-50" onClick={() => setIsMobileMenuOpen(false)}>
+        <Link
+          href="/"
+          className="flex flex-col z-50"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
           <div className="flex items-baseline">
-            <span className="font-display italic text-[#C9A84C] text-[28px] mr-1">La</span>
+            <span className="font-display italic text-[#C9A84C] text-[28px] mr-1">
+              La
+            </span>
             <span className="font-display text-white text-[28px]">Maison</span>
           </div>
           <span className="text-[#8A6F2E] text-xs tracking-luxury uppercase -mt-1">
@@ -64,13 +94,17 @@ export function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`relative font-body text-sm uppercase tracking-wide group transition-colors ${isActive ? "text-[#C9A84C]" : "text-[#F5F0E8] hover:text-[#C9A84C]"
-                  }`}
+                className={`relative font-body text-sm uppercase tracking-wide group transition-colors ${
+                  isActive
+                    ? "text-[#C9A84C]"
+                    : "text-[#F5F0E8] hover:text-[#C9A84C]"
+                }`}
               >
                 {link.name}
                 <span
-                  className={`absolute -bottom-1 left-0 h-px bg-[#C9A84C] transition-all duration-300 ${isActive ? "w-full" : "w-0 group-hover:w-full"
-                    }`}
+                  className={`absolute -bottom-1 left-0 h-px bg-[#C9A84C] transition-all duration-300 ${
+                    isActive ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
                 />
               </Link>
             );
@@ -79,9 +113,20 @@ export function Navbar() {
 
         {/* Desktop Reserve Button */}
         <div className="hidden lg:flex items-center gap-4">
-
-          <Link href="/favorites">
-            <Heart className="size-5 text-[#C9A84C]" />
+          <Link href="/favorites" className="relative group">
+            <Heart className="size-5 text-[#C9A84C] group-hover:fill-[#C9A84C] transition-all" />
+            <AnimatePresence>
+              {wishlistCount > 0 && (
+                <motion.span
+                  key={wishlistCount}
+                  initial={{ scale: 0.5, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  className="absolute -top-2 -right-2 bg-gold text-black text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full shadow-lg"
+                >
+                  {wishlistCount}
+                </motion.span>
+              )}
+            </AnimatePresence>
           </Link>
 
           <Link href="/reservation">
@@ -149,8 +194,11 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`font-display text-3xl sm:text-5xl transition-colors ${pathname === link.href ? "text-[#C9A84C]" : "text-[#F5F0E8] hover:text-[#C9A84C]"
-                        }`}
+                      className={`font-display text-3xl sm:text-5xl transition-colors ${
+                        pathname === link.href
+                          ? "text-[#C9A84C]"
+                          : "text-[#F5F0E8] hover:text-[#C9A84C]"
+                      }`}
                     >
                       {link.name}
                     </Link>
@@ -164,8 +212,10 @@ export function Navbar() {
                 transition={{ delay: 0.8 }}
                 className="mt-10 flex flex-col items-center shrink-0"
               >
-
-                <Link href="/reservation" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link
+                  href="/reservation"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
                   <Button
                     variant="outline"
                     className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-linear-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs sm:text-sm h-11 sm:h-12 px-6 sm:px-8 mb-8 sm:mb-12"
@@ -176,13 +226,28 @@ export function Navbar() {
                 </Link>
 
                 <div className="flex gap-6 mt-4">
-                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors">
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors"
+                  >
                     <Instagram size={24} />
                   </a>
-                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors">
+                  <a
+                    href="https://facebook.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors"
+                  >
                     <Facebook size={24} />
                   </a>
-                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors">
+                  <a
+                    href="https://twitter.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors"
+                  >
                     <Twitter size={24} />
                   </a>
                 </div>

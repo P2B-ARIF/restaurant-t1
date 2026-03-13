@@ -4,23 +4,31 @@ import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
-import { testimonialsData } from '@/data/testimonials';
 import { Star } from 'lucide-react';
+import type { STestimonial } from '@/types/sanity';
 
-const Testimonials = () => {
+interface TestimonialsProps {
+  data: {
+    label: string;
+    heading: string;
+    featuredTestimonials: STestimonial[];
+  };
+}
+
+const Testimonials = ({ data }: TestimonialsProps) => {
     return (
         <section className="py-[120px] bg-restaurant-bg">
             <div className="container mx-auto px-4">
                 <AnimateOnScroll>
                     <SectionHeader
-                        label="What Guests Say"
-                        title="&quot;Stories from Our Table&quot;"
+                        label={data.label}
+                        title={data.heading}
                     />
                 </AnimateOnScroll>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {testimonialsData.map((test, i) => (
-                        <AnimateOnScroll key={test.id} className="h-full delay-100">
+                    {data.featuredTestimonials.map((test) => (
+                        <AnimateOnScroll key={test._id} className="h-full delay-100">
                             <Card className="bg-[#161616] border-transparent hover:border-gold/20 rounded-none p-8 h-full flex flex-col group transition-all duration-300">
                                 <div className="flex gap-1 mb-6">
                                     {[...Array(5)].map((_, idx) => (
@@ -39,7 +47,10 @@ const Testimonials = () => {
                                         <div className="w-10 h-10 rounded-full bg-gold/10 text-gold flex items-center justify-center font-display text-lg font-bold border border-gold/20">
                                             {test.name.charAt(0)}
                                         </div>
-                                        <span className="font-body text-white text-sm tracking-wide">{test.name}</span>
+                                        <div className="flex flex-col">
+                                            <span className="font-body text-white text-sm tracking-wide">{test.name}</span>
+                                            <span className="font-body text-[10px] text-restaurant-faint uppercase tracking-tighter">{test.date}</span>
+                                        </div>
                                     </div>
                                     <Badge variant="outline" className="border-gold/20 text-restaurant-muted bg-transparent text-[10px] uppercase font-normal rounded-none">
                                         {test.source}

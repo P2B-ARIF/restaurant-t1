@@ -4,8 +4,15 @@ Google Account Password: Birrierialosprimos@#$
 Google Recovery Email: joynab4262@gmail.com
 ======
 
-#SANITY ======
+#SANITY (Backend CMS)======
 Login Gmail: birrierialosprimos3@gmail.com
 Login Password: Losprimos542@#$ShamimDev
 ======
 
+#VERCEL (Deployment) ======
+Login Gmail: birrierialosprimos3@gmail.com
+======
+
+#NODEMAILER ======
+SENDER_EMAIL: quesabirrialosprimos02@gmail.com
+SENDER_PASSWORD: LOSPRIMO$

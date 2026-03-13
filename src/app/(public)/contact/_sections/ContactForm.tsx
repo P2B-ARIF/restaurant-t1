@@ -8,16 +8,32 @@ import { toast } from "sonner";
 
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
   subject: z.string().min(1, "Please select a subject"),
-  message: z.string().min(10, "Message must be at least 10 characters").max(500, "Message cannot exceed 500 characters"),
+  message: z
+    .string()
+    .min(10, "Message must be at least 10 characters")
+    .max(500, "Message cannot exceed 500 characters"),
 });
 
 type ContactValues = z.infer<typeof contactSchema>;
@@ -37,14 +53,35 @@ export default function ContactForm() {
 
   const messageValue = form.watch("message");
 
+  // const onSubmit = async (data: ContactValues) => {
+  //   setIsSubmitting(true);
+  //   // Simulate API call
+  //   await new Promise(resolve => setTimeout(resolve, 1500));
+
+  //   toast.success("Message sent successfully! We'll get back to you within 24 hours.");
+  //   form.reset();
+  //   setIsSubmitting(false);
+  // };
   const onSubmit = async (data: ContactValues) => {
     setIsSubmitting(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    toast.success("Message sent successfully! We'll get back to you within 24 hours.");
-    form.reset();
-    setIsSubmitting(false);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (response.ok) {
+        toast.success("Message sent and saved! We'll get back to you soon.");
+        form.reset();
+      } else {
+        toast.error("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      toast.error("Connection failed.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -58,9 +95,15 @@ export default function ContactForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">Full Name *</FormLabel>
+                  <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">
+                    Full Name *
+                  </FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" className="bg-[#161616] border-restaurant-border/50 text-white focus-visible:ring-gold h-12 rounded-none" {...field} />
+                    <Input
+                      placeholder="John Doe"
+                      className="bg-[#161616] border-restaurant-border/50 text-white focus-visible:ring-gold h-12 rounded-none"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage className="text-red-400" />
                 </FormItem>
@@ -71,9 +114,16 @@ export default function ContactForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">Email *</FormLabel>
+                  <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">
+                    Email *
+                  </FormLabel>
                   <FormControl>
-                    <Input placeholder="john@example.com" type="email" className="bg-[#161616] border-restaurant-border/50 text-white focus-visible:ring-gold h-12 rounded-none" {...field} />
+                    <Input
+                      placeholder="john@example.com"
+                      type="email"
+                      className="bg-[#161616] border-restaurant-border/50 text-white focus-visible:ring-gold h-12 rounded-none"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage className="text-red-400" />
                 </FormItem>
@@ -86,8 +136,13 @@ export default function ContactForm() {
             name="subject"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">Subject *</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">
+                  Subject *
+                </FormLabel>
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                >
                   <FormControl>
                     <SelectTrigger className="bg-[#161616] border-restaurant-border/50 text-white focus:ring-gold h-12 rounded-none">
                       <SelectValue placeholder="Select a subject" />
@@ -113,7 +168,9 @@ export default function ContactForm() {
             render={({ field }) => (
               <FormItem>
                 <div className="flex justify-between items-end mb-2">
-                  <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs block mb-0">Message *</FormLabel>
+                  <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs block mb-0">
+                    Message *
+                  </FormLabel>
                   <span className="text-xs text-restaurant-muted font-body">
                     {messageValue.length}/500
                   </span>
@@ -131,7 +188,11 @@ export default function ContactForm() {
             )}
           />
 
-          <Button type="submit" disabled={isSubmitting} className="w-full bg-gold text-[#0A0A0A] hover:bg-gold-light rounded-none h-14 font-body uppercase tracking-widest text-sm mt-8 transition-colors relative">
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full bg-gold text-[#0A0A0A] hover:bg-gold-light rounded-none h-14 font-body uppercase tracking-widest text-sm mt-8 transition-colors relative"
+          >
             {isSubmitting ? (
               <span className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin absolute" />
             ) : (

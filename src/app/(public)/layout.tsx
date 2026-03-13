@@ -1,44 +1,33 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
-import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/sonner";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-});
-
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-jost",
-});
-
-export const metadata: Metadata = {
-  title: "La Maison | Fine Dining Restaurant in Dhaka",
-  description: "Experience award-winning fine dining at La Maison, Dhaka's premier restaurant. Seasonal menus, private dining, and unforgettable evenings.",
-  keywords: ["restaurant dhaka", "fine dining dhaka", "la maison", "luxury restaurant"],
-  openGraph: {
-    title: "La Maison | Fine Dining",
-    description: "Experience award-winning fine dining at La Maison, Dhaka's premier restaurant. Seasonal menus, private dining, and unforgettable evenings.",
-    images: [{ url: "/images/hero.jpg", width: 1200, height: 630 }],
-    type: "website",
-  },
-};
-
 import { ClientLayout } from "@/components/layout/ClientLayout";
+import { sanityFetch } from "@/sanity/lib/fetch";
+import { restaurantInfoQuery } from "@/sanity/lib/queries";
+import type { SRestaurantInfo } from "@/types/sanity";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const info = await sanityFetch<SRestaurantInfo>({ 
+    query: restaurantInfoQuery, 
+    tags: ['restaurantInfo'] 
+  });
+
+  if (!info) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center text-gold p-8 text-center">
+        <div>
+          <h1 className="font-display text-2xl mb-4">Verdure Bistro: Database Connection</h1>
+          <p className="font-body text-sm text-restaurant-muted">
+            The layout is currently empty because no restaurant information was found in Sanity.<br/>
+            Please run the seed script to populate the database.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <html lang="en" className={`${cormorant.variable} ${jost.variable} dark`}>
-      <body className="flex flex-col min-h-screen">
-        <ClientLayout>{children}</ClientLayout>
-        <Toaster />
-      </body>
-    </html>
+    <>
+      <ClientLayout info={info}>{children}</ClientLayout>
+      <Toaster />
+    </>
   );
 }

@@ -1,12 +1,15 @@
 "use client";
 
 import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
-import Link from "next/link";
-import { restaurantData } from "@/data/restaurant";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { Card } from "@/components/ui/card";
+import type { SRestaurantInfo } from "@/types/sanity";
 
-export default function ContactInfo() {
+interface ContactInfoProps {
+  info: SRestaurantInfo;
+}
+
+export default function ContactInfo({ info }: ContactInfoProps) {
   return (
     <div className="space-y-6 lg:mt-12">
       <AnimateOnScroll delay={0.2}>
@@ -17,12 +20,14 @@ export default function ContactInfo() {
           <div>
             <h3 className="font-display text-2xl text-white mb-2">Visit Us</h3>
             <p className="font-body font-light text-restaurant-muted leading-relaxed mb-4">
-              {restaurantData.address}
+              {info.address}
             </p>
-            <p className="font-body text-xs text-[#A09880] uppercase tracking-widest">
-              Monday–Friday: 11:00 AM – 11:00 PM<br />
-              Closed on Sundays
-            </p>
+            <div className="font-body text-xs text-[#A09880] uppercase tracking-widest space-y-1">
+              {info.businessHours.filter(bh => !bh.isClosed).slice(0, 1).map((bh, i) => (
+                <p key={i}>Open Daily: {bh.openTime} – {bh.closeTime}</p>
+              ))}
+              <p>Closed on {info.closedDays?.join(' & ') || 'Sundays'}</p>
+            </div>
           </div>
         </Card>
       </AnimateOnScroll>
@@ -34,8 +39,8 @@ export default function ContactInfo() {
           </div>
           <div>
             <h3 className="font-display text-2xl text-white mb-2">Call Us</h3>
-            <a href={`tel:${restaurantData.phone.replace(/[^0-9+]/g, '')}`} className="font-body font-light text-restaurant-muted hover:text-white transition-colors text-lg mb-2 block">
-              {restaurantData.phone}
+            <a href={`tel:${info.phone.replace(/[^0-9+]/g, '')}`} className="font-body font-light text-restaurant-muted hover:text-white transition-colors text-lg mb-2 block">
+              {info.phone}
             </a>
             <p className="font-body text-xs text-[#A09880] uppercase tracking-widest">
               Available during business hours
@@ -51,8 +56,7 @@ export default function ContactInfo() {
           </div>
           <div>
             <h3 className="font-display text-2xl text-white mb-2">Email Us</h3>
-            <a href="mailto:hello@lamaison.com" className="font-body font-light text-restaurant-muted hover:text-white transition-colors block mb-1">hello@lamaison.com</a>
-            <a href="mailto:reservations@lamaison.com" className="font-body font-light text-restaurant-muted hover:text-white transition-colors block mb-4">reservations@lamaison.com</a>
+            <a href={`mailto:${info.email}`} className="font-body font-light text-restaurant-muted hover:text-white transition-colors block mb-1">{info.email}</a>
             <p className="font-body text-xs text-[#A09880] uppercase tracking-widest">
               Reply within 24 hours
             </p>
@@ -69,15 +73,17 @@ export default function ContactInfo() {
             </p>
           </div>
           <div className="flex gap-4">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-restaurant-border flex items-center justify-center text-restaurant-muted hover:text-gold hover:border-gold transition-all duration-300">
-              <Instagram className="w-5 h-5" />
-            </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-restaurant-border flex items-center justify-center text-restaurant-muted hover:text-gold hover:border-gold transition-all duration-300">
-              <Facebook className="w-5 h-5" />
-            </a>
-            <a href="https://tripadvisor.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-restaurant-border flex text-xs font-display items-center justify-center text-restaurant-muted hover:text-gold hover:border-gold transition-all duration-300">
-              TA
-            </a>
+            {info.socialLinks.map((link, i) => (
+              <a 
+                key={i} 
+                href={link.url} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="w-12 h-12 rounded-full border border-restaurant-border flex items-center justify-center text-restaurant-muted hover:text-gold hover:border-gold transition-all duration-300 uppercase text-[10px]"
+              >
+                {link.platform.slice(0, 2)}
+              </a>
+            ))}
           </div>
         </Card>
       </AnimateOnScroll>

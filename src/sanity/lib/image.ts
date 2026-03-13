@@ -1,11 +1,25 @@
 import createImageUrlBuilder from '@sanity/image-url'
-import { SanityImageSource } from "@sanity/image-url/lib/types/types";
+import { client } from './client'
 
-import { dataset, projectId } from '../env'
+const builder = createImageUrlBuilder(client)
 
-// https://www.sanity.io/docs/image-url
-const builder = createImageUrlBuilder({ projectId, dataset })
+export const urlFor = (source: any) => {
+  // Check if source is missing or its asset reference is essentially empty/malformed
+  const asset = source?.asset
+  const assetId = asset?._id || asset?._ref || source?._id || source?._ref
 
-export const urlFor = (source: SanityImageSource) => {
+  const isInvalid = !source || !assetId || assetId === "" || assetId === "image-"
+
+  if (isInvalid) {
+    const mock: any = {
+      width: () => mock,
+      height: () => mock,
+      format: () => mock,
+      fit: () => mock,
+      quality: () => mock,
+      url: () => 'https://via.placeholder.com/1920x1080?text=Image+Not+Found'
+    }
+    return mock
+  }
   return builder.image(source)
 }

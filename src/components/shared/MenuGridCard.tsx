@@ -1,0 +1,115 @@
+import { SMenuItem } from "@/types/sanity";
+import Image from "next/image";
+import { urlFor } from "@/sanity/lib/image";
+import { Heart } from "lucide-react";
+import { toast } from "sonner";
+import { Card } from "../ui/card";
+
+// Helper components for dietary icons
+const VegIcon = () => <span title="Vegetarian">🌿</span>;
+const SpicyIcon = () => <span title="Spicy">🌶️</span>;
+const ChefSpecialIcon = () => <span title="Chef's Special">⭐</span>;
+
+export const MenuGridCard = ({
+  item,
+  wishlist,
+  setWishlist,
+}: {
+  item: SMenuItem;
+  wishlist: string[];
+  setWishlist: (wishlist: string[]) => void;
+}) => {
+  const toggleWishlist = (item: SMenuItem) => {
+    let currentCarts = JSON.parse(localStorage.getItem("carts") || "[]");
+    const isExist = currentCarts.find((i: any) => i._id === item._id);
+
+    if (isExist) {
+      currentCarts = currentCarts.filter((i: any) => i._id !== item._id);
+      toast.error(`${item.name} removed from favorites`);
+    } else {
+      currentCarts.push(item);
+      toast.success(`${item.name} added to favorites!`);
+    }
+    localStorage.setItem("carts", JSON.stringify(currentCarts));
+    window.dispatchEvent(new Event("wishlist-updated"));
+    setWishlist(currentCarts.map((i: any) => i._id));
+  };
+
+  return (
+    <Card className="bg-[#161616] border-transparent hover:border-gold/20 rounded-none overflow-hidden group hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(201,168,76,0.05)] transition-all duration-500 h-full flex flex-col py-0">
+      <div className="relative h-60 w-full overflow-hidden">
+        <Image
+          src={urlFor(item.image).width(600).height(400).format("webp").url()}
+          alt={item.image?.alt ?? item.name}
+          fill
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute top-4 right-4 flex gap-2">
+          <div className="bg-[#0A0A0A]/80 text-gold border border-gold/30 px-3 py-1 text-[10px] uppercase tracking-wider font-body backdrop-blur-sm">
+            {item.category?.emoji} {item.category?.name}
+          </div>
+        </div>
+      </div>
+
+      <div className="p-6 flex flex-col grow">
+        <div className="flex justify-between items-start mb-4">
+          <h3 className="font-display text-2xl text-white mr-4">{item.name}</h3>
+          <div className="text-right">
+            <span className="font-display text-xl text-gold shrink-0">
+              ৳{item.price.toLocaleString()}
+            </span>
+          </div>
+        </div>
+
+        <p className="font-body text-sm font-light text-restaurant-muted leading-relaxed line-clamp-2 mb-6 grow">
+          {item.description}
+        </p>
+
+        {item.ingredients && item.ingredients?.length > 0 && (
+          <div className="flex gap-2 mb-2">
+            {item?.ingredients?.map((ingredient, index) => (
+              <span
+                key={index}
+                className="text-[10px] text-gold/60 uppercase tracking-tighter font-body border border-gold/30 p-1 px-2"
+              >
+                {ingredient}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div className="w-full h-px bg-restaurant-border/30 mb-4" />
+
+        <div className="flex justify-between items-center">
+          <div className="flex gap-3">
+            {(item.tags?.includes("vegan") ||
+              item.tags?.includes("vegetarian")) && <VegIcon />}
+            {item.tags?.includes("spicy") && <SpicyIcon />}
+            {item.tags?.includes("chefs-special") && <ChefSpecialIcon />}
+            {item.featured && <ChefSpecialIcon />}
+          </div>
+          <div className="flex items-center gap-5">
+            <button
+              onClick={() => toggleWishlist(item)}
+              className="transition-transform active:scale-90"
+            >
+              <Heart
+                className={`size-5 transition-colors ${
+                  wishlist.includes(item._id)
+                    ? "text-gold fill-gold" // যদি উইশলিস্টে থাকে তবে গোল্ডেন এবং ফিল হবে
+                    : "text-gold/40 hover:text-gold"
+                }`}
+              />
+            </button>
+
+            {item.prepTime && (
+              <span className="text-xs text-gold/60 uppercase tracking-tighter font-body">
+                {item.prepTime}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    </Card>
+  );
+};
