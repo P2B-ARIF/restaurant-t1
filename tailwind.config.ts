@@ -12,6 +12,12 @@ const config: Config = {
           dim: "#8A6F2E",
           subtle: "rgba(201,168,76,0.1)",
         },
+        // gold: {
+        //   DEFAULT: "#C9A84C",
+        //   light: "#E8C97A",
+        //   dim: "#8A6F2E",
+        //   subtle: "rgba(201,168,76,0.1)",
+        // },
         restaurant: {
           bg: "#0A0A0A",
           surface: "#111111",
