@@ -14,5 +14,7 @@ Login Gmail: birrierialosprimos3@gmail.com
 ======
 
 #NODEMAILER ======
-SENDER_EMAIL: quesabirrialosprimos02@gmail.com
-SENDER_PASSWORD: LOSPRIMO$
+SENDER_EMAIL: birrierialosprimos3@gmail.com
+
+#GITHUB ======
+
