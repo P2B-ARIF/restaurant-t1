@@ -28,7 +28,7 @@ export default function HeroSection({ title, subtitle, backgroundImage, breadcru
                     className="object-cover"
                     priority
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-[#0A0A0A] via-[#0A0A0A]/70 to-[#0A0A0A]/40" />
+                <div className="absolute inset-0 bg-linear-to-b from-[#0A0A0A] via-[#0A0A0A]/70 to-[#0A0A0A]/40" />
             </div>}
 
             <div className="relative z-10 text-center px-4 mt-12">

@@ -24,7 +24,7 @@ export default function GalleryHero({ hero }: Props) {
         />
       )}
       
-      <div className="absolute inset-0 bg-linear-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/40 z-10" />
+      <div className="absolute inset-0 bg-linear-to-b from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/40 z-10" />
 
       <div className="relative z-20 text-center px-4 max-w-4xl mx-auto flex flex-col items-center">
         <motion.div

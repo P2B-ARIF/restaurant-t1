@@ -75,7 +75,7 @@ export function CustomCursor() {
     <>
       {/* Inner Dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2.5 h-2.5 bg-gold rounded-full pointer-events-none z-9999 flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2"
+        className="fixed top-0 left-0 w-2.5 h-2.5 bg-gray-800 rounded-full pointer-events-none z-9999 flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2"
         style={{
           x: cursorXInner,
           y: cursorYInner,
@@ -89,20 +89,20 @@ export function CustomCursor() {
 
       {/* Outer Ring */}
       <motion.div
-        className="fixed top-0 left-0 w-9 h-9 border-2 border-gold/50 rounded-full pointer-events-none z-9998 flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2"
+        className="fixed top-0 left-0 w-9 h-9 border border-gray-800/50 rounded-full pointer-events-none z-9998 flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2"
         style={{
           x: cursorXOuter,
           y: cursorYOuter,
         }}
         animate={{
           scale: isClicking ? 0.8 : isHovering ? 1.6 : 1,
-          backgroundColor: isHovering ? "rgba(201, 168, 76, 0.1)" : "rgba(201, 168, 76, 0)",
-          borderColor: isHovering ? "rgba(201, 168, 76, 1)" : "rgba(201, 168, 76, 0.5)",
+          backgroundColor: isHovering ? "rgba(10, 168, 76, 0.1)" : "rgba(201, 168, 76, 0)",
+          borderColor: isHovering ? "rgba(10, 168, 76, 1)" : "rgba(10, 168, 76, 0.5)",
         }}
         transition={{ duration: 0.2 }}
       >
         <motion.span
-          className="font-body text-[8px] uppercase tracking-widest text-gold opacity-0 mt-px"
+          className="font-body text-[8px] uppercase tracking-widest text-green opacity-0 mt-px"
           animate={{ opacity: isHovering ? 1 : 0 }}
           transition={{ duration: 0.2, delay: isHovering ? 0.1 : 0 }}
         >

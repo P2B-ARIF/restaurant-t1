@@ -46,7 +46,7 @@ const Hero = ({ hero, info }: HeroProps) => {
         className="absolute inset-0 z-10"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(10,10,10,0.45) 0%, rgba(10,10,10,0.65) 50%, rgba(10,10,10,1) 100%)",
+            "linear-gradient(to top, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0.55) 50%, rgba(10,10,10,0.9) 100%)",
         }}
       />
 
@@ -181,7 +181,7 @@ const Hero = ({ hero, info }: HeroProps) => {
         className="absolute bottom-4 right-10 flex flex-col items-center gap-4 z-20"
       >
         <span
-          className="font-body font-light tracking-luxury text-[#8A6F2E] text-[10px]"
+          className="font-body font-light tracking-luxury text-white text-[10px]"
           style={{ writingMode: "vertical-rl" }}
         >
           SCROLL
@@ -189,7 +189,7 @@ const Hero = ({ hero, info }: HeroProps) => {
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          className="w-px h-12 bg-linear-to-b from-[#8A6F2E] to-transparent"
+          className="w-px h-12 bg-linear-to-b from-gray-300 to-transparent"
         />
       </motion.div>
     </section>

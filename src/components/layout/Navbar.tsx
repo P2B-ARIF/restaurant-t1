@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Facebook,
@@ -65,7 +66,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-[#0A0A0A]/95 backdrop-blur-md border-b border-[rgba(201,168,76,0.15)] py-4"
+          ? "bg-white/95 backdrop-blur-md border-b border-[rgba(10,168,76,0.35)] py-4"
           : "bg-transparent py-6"
       }`}
     >
@@ -83,15 +84,6 @@ export function Navbar() {
             height={100}
             className="h-12 object-contain"
           />
-          {/* <div className="flex items-baseline">
-            <span className="font-display italic text-red text-[28px] mr-1">
-              La
-            </span>
-            <span className="font-display text-white text-[28px]">Maison</span>
-          </div>
-          <span className="text-[#8A6F2E] text-xs tracking-luxury uppercase -mt-1">
-            Fine Dining Experience
-          </span> */}
         </Link>
 
         {/* Desktop Nav */}
@@ -102,11 +94,11 @@ export function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`relative font-body text-sm uppercase tracking-wide group transition-colors ${
+                className={`relative font-body text-sm uppercase tracking-wide font-medium group transition-colors ${
                   isActive
-                    ? "text-red/80 font-medium"
-                    : "text-[#F5F0E8] hover:text-red/50"
-                }`}
+                    ? "text-black/80 font-medium"
+                    : "text-black "
+                } ${isScrolled ? "text-black hover:text-black/50" : "text-white   hover:text-white/50"}`}
               >
                 {link.name}
                 <span
@@ -122,14 +114,19 @@ export function Navbar() {
         {/* Desktop Reserve Button */}
         <div className="hidden lg:flex items-center gap-4">
           <Link href="/favorites" className="relative group">
-            <Heart className="size-5 text-white fill-white group-hover:fill-white/50 transition-all" />
+            <Heart
+              className={cn(
+                "size-5 transition-all",
+                isScrolled ? "text-black group-hover:text-red" : "text-white group-hover:text-red",
+              )}
+            />
             <AnimatePresence>
               {wishlistCount > 0 && (
                 <motion.span
                   key={wishlistCount}
                   initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  className="absolute -top-2 -right-2 bg-gold text-black text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full shadow-lg"
+                  className="absolute -top-2 -right-2 bg-red text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full shadow-lg"
                 >
                   {wishlistCount}
                 </motion.span>

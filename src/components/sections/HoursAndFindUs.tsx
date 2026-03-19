@@ -47,7 +47,7 @@ export default function HoursAndFindUs({ info }: Props) {
           className="object-cover opacity-30 grayscale"
           priority
         />
-        <div className="absolute inset-0 bg-linear-to-t from-[#0A0A0A] via-[#0A0A0A]/95 to-[#0A0A0A]/60" />
+        <div className="absolute inset-0 bg-linear-to-b from-[#0A0A0A] via-[#0A0A0A]/95 to-[#0A0A0A]/60" />
       </div>
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 lg:px-8">

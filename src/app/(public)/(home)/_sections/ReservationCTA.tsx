@@ -33,7 +33,7 @@ const ReservationCTA = ({ data, phone }: ReservationCTAProps) => {
           fill
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/90" />
+        <div className="absolute inset-0 bg-linear-to-b from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/90" />
       </div>
 
       <div className="relative z-10 container mx-auto px-4 text-center max-w-2xl">
