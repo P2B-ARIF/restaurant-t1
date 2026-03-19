@@ -35,7 +35,7 @@ export default async function ReservationPage() {
       <ReservationHero hero={page.hero} />
 
       {/* SECTION 2: RESERVATION FORM + INFO */}
-      <section className="py-[100px]">
+      <section className="py-25 bg-slate-100">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid lg:grid-cols-[60%_1fr] gap-16">
             {/* LEFT: MULTI-STEP FORM */}

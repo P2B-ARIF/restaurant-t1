@@ -17,7 +17,7 @@ interface TestimonialsProps {
 
 const Testimonials = ({ data }: TestimonialsProps) => {
     return (
-        <section className="py-[120px] bg-restaurant-bg">
+        <section className="py-[120px] bg-slate-100">
             <div className="container mx-auto px-4">
                 <AnimateOnScroll>
                     <SectionHeader
@@ -29,30 +29,30 @@ const Testimonials = ({ data }: TestimonialsProps) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {data.featuredTestimonials.map((test) => (
                         <AnimateOnScroll key={test._id} className="h-full delay-100">
-                            <Card className="bg-[#161616] border-transparent hover:border-gold/20 rounded-none p-8 h-full flex flex-col group transition-all duration-300">
+                            <Card className="bg-white border shadow-xl shadow-slate-200 border-slate-200 hover:border-black/30 rounded-none p-8 h-full flex flex-col group transition-all duration-300">
                                 <div className="flex gap-1 mb-6">
                                     {[...Array(5)].map((_, idx) => (
-                                        <Star key={idx} className={`w-4 h-4 ${idx < test.rating ? "text-gold fill-gold" : "text-restaurant-faint"}`} />
+                                        <Star key={idx} className={`w-4 h-4 ${idx < test.rating ? "text-slate-700 fill-slate-700" : "text-restaurant-faint"}`} />
                                     ))}
                                 </div>
 
-                                <p className="font-body italic font-light text-restaurant-muted leading-relaxed mb-8 grow">
+                                <p className="font-body italic font-light text-slate-800 leading-relaxed mb-8 grow">
                                     "{test.review}"
                                 </p>
 
-                                <div className="w-full h-px bg-restaurant-border/30 mb-6 group-hover:bg-gold/30 transition-colors" />
+                                <div className="w-full h-px bg-slate-500/30 mb-6 group-hover:bg-gold/30 transition-colors" />
 
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-4">
-                                        <div className="w-10 h-10 rounded-full bg-gold/10 text-gold flex items-center justify-center font-display text-lg font-bold border border-gold/20">
+                                        <div className="w-10 h-10 rounded-full bg-gray-200 text-slate-900 flex items-center justify-center font-display text-lg font-bold border border-gold/20">
                                             {test.name.charAt(0)}
                                         </div>
                                         <div className="flex flex-col">
-                                            <span className="font-body text-white text-sm tracking-wide">{test.name}</span>
-                                            <span className="font-body text-[10px] text-restaurant-faint uppercase tracking-tighter">{test.date}</span>
+                                            <span className="font-body text-gray-900 text-sm ">{test.name}</span>
+                                            <span className="font-body text-[10px] text-restaurant-faint">{test.date}</span>
                                         </div>
                                     </div>
-                                    <Badge variant="outline" className="border-gold/20 text-restaurant-muted bg-transparent text-[10px] uppercase font-normal rounded-none">
+                                    <Badge variant="outline" className="border-gray-200 text-gray-900 bg-transparent text-[10px] uppercase font-normal rounded-none">
                                         {test.source}
                                     </Badge>
                                 </div>

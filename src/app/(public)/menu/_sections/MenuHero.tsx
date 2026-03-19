@@ -14,7 +14,7 @@ interface Props {
 
 export default function MenuHero({ hero, seasonalBadge }: Props) {
   return (
-    <section className="relative w-full h-[60vh] min-h-[500px] overflow-hidden flex items-center justify-center pt-20">
+    <section className="relative w-full h-[60vh] min-h-125 overflow-hidden flex items-center justify-center pt-20">
       <Image
         src={urlFor(hero.backgroundImage).width(1920).height(1080).format('webp').url()}
         alt={hero.backgroundImage?.alt ?? 'Our Menu'}
@@ -32,16 +32,16 @@ export default function MenuHero({ hero, seasonalBadge }: Props) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <SectionLabel>Our Menu</SectionLabel>
+          <SectionLabel className="text-white">Our Menu</SectionLabel>
           <h1 className="font-display italic text-white text-4xl md:text-6xl lg:text-7xl leading-tight mb-8 drop-shadow-xl mt-4">
             {hero.headingLine1 && <span className="block">{hero.headingLine1}</span>}
             {hero.headingLine2 && <span className="block">{hero.headingLine2}</span>}
             {hero.headingAccentLine && (
-              <span className="block text-gold">{hero.headingAccentLine}</span>
+              <span className="block text-white">{hero.headingAccentLine}</span>
             )}
           </h1>
           {seasonalBadge && (
-            <Badge className="bg-gold/10 text-gold border-gold/30 rounded-none px-6 py-2 uppercase tracking-widest font-body font-normal text-xs backdrop-blur-md">
+            <Badge className="bg-gray-500/10 text-white border-green-500/30 rounded-none px-6 py-2 uppercase tracking-widest font-body font-normal text-xs backdrop-blur-md">
               {seasonalBadge}
             </Badge>
           )}

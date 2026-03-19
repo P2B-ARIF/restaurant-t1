@@ -84,7 +84,7 @@ export function Navbar() {
             className="h-12 object-contain"
           />
           {/* <div className="flex items-baseline">
-            <span className="font-display italic text-[#C9A84C] text-[28px] mr-1">
+            <span className="font-display italic text-red text-[28px] mr-1">
               La
             </span>
             <span className="font-display text-white text-[28px]">Maison</span>
@@ -104,13 +104,13 @@ export function Navbar() {
                 href={link.href}
                 className={`relative font-body text-sm uppercase tracking-wide group transition-colors ${
                   isActive
-                    ? "text-[#C9A84C]"
-                    : "text-[#F5F0E8] hover:text-[#C9A84C]"
+                    ? "text-red/80 font-medium"
+                    : "text-[#F5F0E8] hover:text-red/50"
                 }`}
               >
                 {link.name}
                 <span
-                  className={`absolute -bottom-1 left-0 h-px bg-[#C9A84C] transition-all duration-300 ${
+                  className={`absolute -bottom-1 left-0 h-px bg-red/80 transition-all duration-300 ${
                     isActive ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
@@ -122,7 +122,7 @@ export function Navbar() {
         {/* Desktop Reserve Button */}
         <div className="hidden lg:flex items-center gap-4">
           <Link href="/favorites" className="relative group">
-            <Heart className="size-5 text-[#C9A84C] group-hover:fill-[#C9A84C] transition-all" />
+            <Heart className="size-5 text-white fill-white group-hover:fill-white/50 transition-all" />
             <AnimatePresence>
               {wishlistCount > 0 && (
                 <motion.span
@@ -140,9 +140,9 @@ export function Navbar() {
           <Link href="/reservation">
             <Button
               variant="secondary"
-              className="border-[#C9A84C] text-black bg-[#E8C97A] hover:bg-linear-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs h-10 px-6 transition-all duration-300 group"
+              className="border-red text-white bg-red hover:bg-linear-to-r hover:from-red hover:to-red hover:text-white hover:border-transparent rounded-none uppercase tracking-widest text-xs h-10 px-6 transition-all duration-300 group"
             >
-              <Utensils className="w-4 h-4 mr-2 group-hover:text-black" />
+              <Utensils className="w-4 h-4 mr-2 group-hover:text-white" />
               Reserve a Table
             </Button>
           </Link>
@@ -150,7 +150,8 @@ export function Navbar() {
 
         {/* Mobile Hamburger */}
         <button
-          className="lg:hidden text-[#C9A84C] z-50"
+          type="button"
+          className="lg:hidden text-red z-50"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle Menu"
         >
@@ -204,8 +205,8 @@ export function Navbar() {
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={`font-display text-3xl sm:text-5xl transition-colors ${
                         pathname === link.href
-                          ? "text-[#C9A84C]"
-                          : "text-[#F5F0E8] hover:text-[#C9A84C]"
+                          ? "text-red"
+                          : "text-[#F5F0E8] hover:text-red"
                       }`}
                     >
                       {link.name}
@@ -226,7 +227,7 @@ export function Navbar() {
                 >
                   <Button
                     variant="outline"
-                    className="border-[#C9A84C] text-[#C9A84C] bg-transparent hover:bg-linear-to-r hover:from-[#C9A84C] hover:to-[#E8C97A] hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs sm:text-sm h-11 sm:h-12 px-6 sm:px-8 mb-8 sm:mb-12"
+                    className="border-red text-red bg-transparent hover:bg-linear-to-r hover:from-red hover:to-red hover:text-black hover:border-transparent rounded-none uppercase tracking-widest text-xs sm:text-sm h-11 sm:h-12 px-6 sm:px-8 mb-8 sm:mb-12"
                   >
                     <Utensils className="w-4 h-4 mr-2" />
                     Reserve a Table
@@ -238,7 +239,7 @@ export function Navbar() {
                     href="https://instagram.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors"
+                    className="text-[#8A6F2E] hover:text-red transition-colors"
                   >
                     <Instagram size={24} />
                   </a>
@@ -246,7 +247,7 @@ export function Navbar() {
                     href="https://facebook.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors"
+                    className="text-[#8A6F2E] hover:text-red transition-colors"
                   >
                     <Facebook size={24} />
                   </a>
@@ -254,7 +255,7 @@ export function Navbar() {
                     href="https://twitter.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#8A6F2E] hover:text-[#C9A84C] transition-colors"
+                    className="text-[#8A6F2E] hover:text-red transition-colors"
                   >
                     <Twitter size={24} />
                   </a>

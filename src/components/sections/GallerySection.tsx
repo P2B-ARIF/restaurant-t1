@@ -37,7 +37,7 @@ export default function GallerySection({
   return (
     <div className="bg-restaurant-bg">
       {/* SECTION 2: FILTER TABS + MASONRY GRID */}
-      <section className="py-[100px] min-h-screen">
+      <section className="py-25 min-h-screen bg-slate-100">
         <div className="container mx-auto px-4">
           <AnimateOnScroll className="flex flex-col items-center mb-16">
             <Tabs
@@ -45,7 +45,7 @@ export default function GallerySection({
               className="w-full flex justify-center"
               onValueChange={setActiveTab}
             >
-              <TabsList className="bg-transparent border-b border-restaurant-border/30 w-full sm:w-auto h-auto p-0 flex flex-wrap justify-center">
+              <TabsList className="bg-gray-800 rounded-none border-b border-restaurant-border/30 w-full sm:w-auto h-auto p-0 flex flex-wrap justify-center">
                 {categories.map((cat) => (
                   <TabsTrigger
                     key={cat}
@@ -156,15 +156,15 @@ export default function GallerySection({
       )}
 
       {/* SECTION 4: PHOTO CTA */}
-      <section className="py-[100px] bg-gold/5 border-t border-gold/10 text-center relative overflow-hidden">
-        <div className="absolute -left-10 -bottom-10 opacity-[0.03] text-gold pointer-events-none">
-          <Instagram className="w-96 h-96 pt-8 pb-10" />
+      <section className="py-25 bg-white border-t border-gold/10 text-center relative overflow-hidden">
+        <div className="absolute -left-10 -bottom-10 opacity-[0.2] text-gray-500 pointer-events-none">
+          <Instagram className="w-96 h-96 pt-8 pb-10 " />
         </div>
         <AnimateOnScroll className="relative z-10 container mx-auto px-4">
           <p className="font-body font-light text-restaurant-muted text-xl lg:text-3xl mb-4 tracking-wide">
             "Dine with us and share your experience"
           </p>
-          <div className="font-display italic text-gold text-4xl lg:text-6xl drop-shadow-md">
+          <div className="font-display italic text-green-600 text-4xl lg:text-6xl drop-shadow-md">
             {instagram?.hashtag || "#VerdureBistro"}
           </div>
         </AnimateOnScroll>

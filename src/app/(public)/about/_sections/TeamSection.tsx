@@ -24,7 +24,7 @@ export default function TeamSection({ members }: TeamSectionProps) {
   if (!members || members.length === 0) return null;
 
   return (
-    <section className="py-[120px] bg-restaurant-bg">
+    <section className="py-30 bg-slate-100">
       <div className="container mx-auto px-4">
         <AnimateOnScroll>
           <SectionHeader
@@ -55,14 +55,14 @@ export default function TeamSection({ members }: TeamSectionProps) {
                   fill
                   className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                 />
-                <div className="absolute bottom-0 left-0 w-full h-[6px] bg-gold translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                <div className="absolute bottom-0 left-0 w-full h-1.5 bg-green translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
               </div>
 
-              <div className="text-center group-hover:border-b-gold/50 border-b border-transparent pb-4 transition-colors duration-500">
-                <h3 className="font-display text-2xl text-white mb-2">
+              <div className="text-center group-hover:border-b-gray-500/50 border-b border-transparent pb-4 transition-colors duration-500">
+                <h3 className="font-display text-2xl text-gray-900 mb-2">
                   {member.name}
                 </h3>
-                <p className="font-body text-gold uppercase tracking-widest text-[10px] font-semibold mb-4">
+                <p className="font-body text-gray-700 uppercase tracking-widest text-[10px] font-semibold mb-4">
                   {member.role}
                 </p>
 
@@ -78,7 +78,7 @@ export default function TeamSection({ members }: TeamSectionProps) {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-gold hover:text-white transition-colors duration-300"
+                          className="text-gray-700 hover:text-gray-900 transition-colors duration-300"
                         >
                           <IconComponent size={20} strokeWidth={1.5} />
                         </a>
@@ -87,11 +87,11 @@ export default function TeamSection({ members }: TeamSectionProps) {
                   </div>
                 )}
 
-                <p className="font-body text-[#A09880] text-sm font-light leading-relaxed line-clamp-2 px-2">
+                <p className="font-body text-gray-600 text-sm font-light leading-relaxed line-clamp-2 px-2">
                   {member.bio}
                 </p>
 
-                <div className="w-12 h-px bg-gold/50 mx-auto mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="w-12 h-px bg-gray-300 mx-auto mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             </motion.div>
           ))}

@@ -40,7 +40,7 @@ export const MenuGridCard = ({
   };
 
   return (
-    <Card className="bg-[#161616] border-transparent hover:border-gold/20 rounded-none overflow-hidden group hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(201,168,76,0.05)] transition-all duration-500 h-full flex flex-col py-0">
+    <Card className="bg-white border border-gray-200 hover:border-black/20 rounded-none overflow-hidden group hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(201,168,76,0.05)] transition-all duration-500 h-full flex flex-col py-0">
       <div className="relative h-60 w-full overflow-hidden">
         <Image
           src={urlFor(item.image).width(600).height(400).format("webp").url()}
@@ -49,7 +49,7 @@ export const MenuGridCard = ({
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute top-4 right-4 flex gap-2">
-          <div className="bg-[#0A0A0A]/80 text-gold border border-gold/30 px-3 py-1 text-[10px] uppercase tracking-wider font-body backdrop-blur-sm">
+          <div className="bg-[#0A0A0A]/80 text-green border border-gold/30 px-3 py-1 text-[10px] uppercase tracking-wider font-body backdrop-blur-sm">
             {item.category?.emoji} {item.category?.name}
           </div>
         </div>
@@ -57,15 +57,15 @@ export const MenuGridCard = ({
 
       <div className="p-6 flex flex-col grow">
         <div className="flex justify-between items-start mb-4">
-          <h3 className="font-display text-2xl text-white mr-4">{item.name}</h3>
+          <h3 className="font-display text-2xl text-gray-900 font-semibold mr-4">{item.name}</h3>
           <div className="text-right">
-            <span className="font-display text-xl text-gold shrink-0">
+            <span className="font-display text-xl font-bold text-slate-800 shrink-0">
               ৳{item.price.toLocaleString()}
             </span>
           </div>
         </div>
 
-        <p className="font-body text-sm font-light text-restaurant-muted leading-relaxed line-clamp-2 mb-6 grow">
+        <p className="font-body text-sm font-light text-gray-700 leading-relaxed line-clamp-2 mb-6 grow">
           {item.description}
         </p>
 
@@ -74,7 +74,7 @@ export const MenuGridCard = ({
             {item?.ingredients?.map((ingredient, index) => (
               <span
                 key={index}
-                className="text-[10px] text-gold/60 uppercase tracking-tighter font-body border border-gold/30 p-1 px-2"
+                className="text-[10px] text-slate-800 uppercase tracking-tighter font-body border border-gray-300 p-1 px-2"
               >
                 {ingredient}
               </span>
@@ -82,7 +82,7 @@ export const MenuGridCard = ({
           </div>
         )}
 
-        <div className="w-full h-px bg-restaurant-border/30 mb-4" />
+        <div className="w-full h-px bg-gray-300 mb-4" />
 
         <div className="flex justify-between items-center">
           <div className="flex gap-2">
@@ -97,20 +97,21 @@ export const MenuGridCard = ({
           </div>
           <div className="flex items-center gap-5">
             <button
+              type="button"
               onClick={() => toggleWishlist(item)}
               className="transition-transform active:scale-90"
             >
               <Heart
                 className={`size-5 transition-colors ${
                   wishlist.includes(item._id)
-                    ? "text-gold fill-gold" // যদি উইশলিস্টে থাকে তবে গোল্ডেন এবং ফিল হবে
-                    : "text-gold/40 hover:text-gold"
+                    ? "text-gray-800 fill-gray-800"
+                    : "text-gray-800/40 hover:text-gray-800"
                 }`}
               />
             </button>
 
             {item.prepTime && (
-              <span className="text-xs text-gold/60 uppercase tracking-tighter font-body">
+              <span className="text-xs text-gray-900 uppercase tracking-tighter font-body">
                 {item.prepTime}
               </span>
             )}

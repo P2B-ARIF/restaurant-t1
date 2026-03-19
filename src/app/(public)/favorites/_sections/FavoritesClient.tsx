@@ -105,12 +105,14 @@ export default function FavoritesClient({
 
           <div className="flex gap-2 bg-[#161616] p-1 border border-restaurant-border/50">
             <button
+              type="button"
               onClick={() => setViewMode("grid")}
               className={`p-2 transition-colors ${viewMode === "grid" ? "bg-gold text-black" : "text-restaurant-muted hover:text-white"}`}
             >
               <LayoutGrid className="w-4 h-4" />
             </button>
             <button
+              type="button"
               onClick={() => setViewMode("list")}
               className={`p-2 transition-colors ${viewMode === "list" ? "bg-gold text-black" : "text-restaurant-muted hover:text-white"}`}
             >
@@ -120,19 +122,19 @@ export default function FavoritesClient({
         </div>
       </section>
 
-      <section className="py-12 border-b border-restaurant-border/20 min-h-[400px]">
+      <section className="py-12 border-b bg-slate-100 border-restaurant-border/20 min-h-100">
         <div className="container mx-auto px-4">
           {favoriteItems.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-32 text-center">
-              <Heart className="w-16 h-16 text-restaurant-faint mb-6 opacity-20" />
-              <h2 className="font-display text-2xl text-white mb-2">
+              <Heart className="w-16 h-16 text-gray-600! mb-6 opacity-20" />
+              <h2 className="font-display text-2xl text-gray-900 mb-2">
                 Your favorites list is empty
               </h2>
-              <p className="font-body text-restaurant-muted mb-8">
+              <p className="font-body text-gray-600 mb-8">
                 Start exploring our menu and mark your favorite dishes!
               </p>
               <Link href="/menu">
-                <Button className="bg-gold text-black rounded-none px-8 py-6">
+                <Button className="bg-red-500 text-white rounded-none px-8 py-6">
                   Browse Menu <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </Link>
@@ -146,11 +148,11 @@ export default function FavoritesClient({
               {Object.entries(groupedItems).map(([category, items]) => (
                 <div key={category}>
                   <div className="flex items-center gap-4 mb-8">
-                    <div className="h-px grow bg-linear-to-r from-transparent to-gold" />
-                    <h2 className="font-display text-3xl text-gold uppercase tracking-widest px-4 text-center">
+                    <div className="h-px grow bg-linear-to-r from-transparent to-gray-700" />
+                    <h2 className="font-display text-3xl text-gray-900 uppercase tracking-widest px-4 text-center">
                       {category}
                     </h2>
-                    <div className="h-px grow bg-linear-to-l from-transparent to-gold" />
+                    <div className="h-px grow bg-linear-to-l from-transparent to-gray-700" />
                   </div>
 
                   <div

@@ -15,31 +15,31 @@ export default function ReservationInfo({ pageData, info }: ReservationInfoProps
     <div className="space-y-8">
       {/* Restaurant Info Card */}
       <AnimateOnScroll delay={0.2}>
-        <div className="bg-[#111111] p-8 lg:p-10 border border-restaurant-border/20">
-          <h3 className="font-display text-2xl text-white mb-6">Restaurant Information</h3>
+        <div className="bg-white p-8 lg:p-10 border border-gray-500/20">
+          <h3 className="font-display text-2xl text-gray-900 mb-6">Restaurant Information</h3>
 
           <div className="space-y-4">
             <div className="flex items-start gap-4">
-              <MapPin className="w-5 h-5 text-gold mt-1 shrink-0" />
+              <MapPin className="w-5 h-5 text-gray-600 mt-1 shrink-0" />
               <div>
-                <p className="text-white font-medium mb-1">Location</p>
-                <p className="text-restaurant-muted text-sm">{info.address}</p>
+                <p className="text-gray-800 font-medium mb-1">Location</p>
+                <p className="text-gray-700 text-sm">{info.address}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
-              <Phone className="w-5 h-5 text-gold mt-1 shrink-0" />
+              <Phone className="w-5 h-5 text-gray-600 mt-1 shrink-0" />
               <div>
-                <p className="text-white font-medium mb-1">Contact</p>
-                <p className="text-restaurant-muted text-sm">{info.phone}</p>
+                <p className="text-gray-800 font-medium mb-1">Contact</p>
+                <p className="text-gray-700 text-sm">{info.phone}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
-              <Clock className="w-5 h-5 text-gold mt-1 shrink-0" />
+              <Clock className="w-5 h-5 text-gray-600 mt-1 shrink-0" />
               <div>
-                <p className="text-white font-medium mb-1">Business Hours</p>
-                <div className="text-restaurant-muted text-sm space-y-1">
+                <p className="text-gray-800 font-medium mb-1">Business Hours</p>
+                <div className="text-gray-700 text-sm space-y-1">
                   {info.businessHours.map((bh, i) => (
                     <div key={i} className="flex justify-between gap-4">
                       <span>{bh.day}:</span>
@@ -55,23 +55,23 @@ export default function ReservationInfo({ pageData, info }: ReservationInfoProps
 
       {/* Policies Card */}
       <AnimateOnScroll delay={0.3}>
-        <div className="bg-[#111111] p-8 lg:p-10 border border-restaurant-border/20">
-          <h3 className="font-display text-2xl text-white mb-6">Reservation Policies</h3>
+        <div className="bg-white p-8 lg:p-10 border border-restaurant-border/20">
+          <h3 className="font-display text-2xl text-gray-900 mb-6">Reservation Policies</h3>
 
           <div className="space-y-4">
             <div className="flex items-start gap-4">
-              <CreditCard className="w-5 h-5 text-gold mt-1 shrink-0" />
+              <CreditCard className="w-5 h-5 text-gray-600 mt-1 shrink-0" />
               <div>
-                <p className="text-white font-medium mb-1">Group Bookings</p>
-                <p className="text-restaurant-muted text-sm">{info.largeGroupNote}</p>
+                <p className="text-gray-900 font-medium mb-1">Group Bookings</p>
+                <p className="text-gray-600 text-sm">{info.largeGroupNote}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
-              <Clock className="w-5 h-5 text-gold mt-1 shrink-0" />
+              <Clock className="w-5 h-5 text-gray-600 mt-1 shrink-0" />
               <div>
-                <p className="text-white font-medium mb-1">Cancellation</p>
-                <p className="text-restaurant-muted text-sm">{info.cancellationPolicy}</p>
+                <p className="text-gray-900 font-medium mb-1">Cancellation</p>
+                <p className="text-gray-600 text-sm">{info.cancellationPolicy}</p>
               </div>
             </div>
           </div>
@@ -81,16 +81,16 @@ export default function ReservationInfo({ pageData, info }: ReservationInfoProps
       {/* FAQ Accordion */}
       {pageData.faq && pageData.faq.length > 0 && (
         <AnimateOnScroll delay={0.4}>
-          <div className="bg-[#111111] p-8 lg:p-10 border border-restaurant-border/20">
-            <h3 className="font-display text-2xl text-white mb-6">Frequently Asked Questions</h3>
+          <div className="bg-white p-8 lg:p-10 border border-restaurant-border/20">
+            <h3 className="font-display text-2xl text-gray-900 mb-6">Frequently Asked Questions</h3>
 
             <Accordion className="space-y-4">
               {pageData.faq.map((item, i) => (
                 <AccordionItem key={i} value={`item-${i}`} className="border-restaurant-border/20">
-                  <AccordionTrigger className="text-white hover:text-gold text-left">
+                  <AccordionTrigger className="text-gray-900 hover:text-gray-500 text-left">
                     {item.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-restaurant-muted">
+                  <AccordionContent className="text-gray-600">
                     {item.answer}
                   </AccordionContent>
                 </AccordionItem>

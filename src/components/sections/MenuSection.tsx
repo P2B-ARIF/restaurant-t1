@@ -52,16 +52,16 @@ const CustomCheckbox = ({
     className="flex items-center gap-3 cursor-pointer group text-left w-full focus:outline-none focus-visible:ring-1 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] rounded-xs"
   >
     <div
-      className={`w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 transition-colors ${checked ? "bg-gold border-gold" : "border-restaurant-border group-hover:border-gold/50"}`}
+      className={`w-4 h-4 rounded-sm border flex items-center justify-center shrink-0 transition-colors ${checked ? "bg-green border-green" : "border-green group-hover:border-green/50"}`}
     >
-      {checked && <div className="w-2 h-2 bg-[#0A0A0A] rounded-sm" />}
+      {checked && <div className="w-2 h-2 bg-green rounded-sm" />}
     </div>
     <span
-      className={`font-body text-sm transition-colors ${checked ? "text-white" : "text-restaurant-muted group-hover:text-gold/80"}`}
+      className={`font-body text-sm transition-colors ${checked ? "text-gray-900" : "text-gray-600 group-hover:text-gray-900"}`}
     >
       {label}{" "}
       {count !== undefined && (
-        <span className="text-restaurant-faint ml-1">({count})</span>
+        <span className="text-gray-500 ml-1">({count})</span>
       )}
     </span>
   </button>
@@ -207,14 +207,14 @@ export default function MenuSection({
       </section>
 
       {/* SECTION 3: FILTER + MENU GRID */}
-      <section className="py-12 border-b border-restaurant-border/20">
+      <section className="py-12 border-b border-restaurant-border/20 bg-slate-100">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-12">
-            <aside className="lg:w-[280px] shrink-0">
+            <aside className="lg:w-70 shrink-0">
               <div className="lg:sticky lg:top-46 lg:max-h-[calc(100vh-200px)] lg:overflow-y-auto pr-6 pb-8 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#161616]/50 [&::-webkit-scrollbar-thumb]:bg-gold/30 [&::-webkit-scrollbar-thumb]:hover:bg-gold/50 [&::-webkit-scrollbar-thumb]:rounded-full">
                 <SectionLabel>Filter By</SectionLabel>
                 <div className="mb-8">
-                  <h4 className="font-display text-white text-xl mb-4">
+                  <h4 className="font-display text-gray-900 text-xl mb-4">
                     Category
                   </h4>
                   <div className="space-y-3">
@@ -236,7 +236,7 @@ export default function MenuSection({
                   </div>
                 </div>
                 <div className="mb-8 border-t border-restaurant-border/20 pt-8">
-                  <h4 className="font-display text-white text-xl mb-4">
+                  <h4 className="font-display text-gray-900 text-xl mb-4">
                     Dietary
                   </h4>
                   <div className="space-y-3">
@@ -251,7 +251,7 @@ export default function MenuSection({
                   </div>
                 </div>
                 <div className="mb-8 border-t border-restaurant-border/20 pt-8">
-                  <h4 className="font-display text-white text-xl mb-6">
+                  <h4 className="font-display text-gray-900 text-xl mb-6">
                     Price Range
                   </h4>
                   <Slider
@@ -262,7 +262,7 @@ export default function MenuSection({
                     onValueChange={(val) => setPriceRange(val as number[])}
                     className="mb-4"
                   />
-                  <div className="flex justify-between items-center font-body text-xs text-restaurant-muted">
+                  <div className="flex justify-between items-center font-body text-xs text-gray-600">
                     <span>৳{priceRange[0].toLocaleString()}</span>
                     <span>৳{priceRange[1].toLocaleString()}</span>
                   </div>
@@ -270,7 +270,7 @@ export default function MenuSection({
                 <Button
                   onClick={clearFilters}
                   variant="ghost"
-                  className="w-full text-sm font-body uppercase tracking-widest text-gold hover:bg-gold/10 hover:text-gold rounded-none"
+                  className="w-full text-sm font-body uppercase tracking-widest text-gray-900 hover:bg-gray-200 hover:text-gray-900 rounded-none"
                 >
                   Clear All Filters
                 </Button>
@@ -280,8 +280,8 @@ export default function MenuSection({
             <div className="flex-1 min-w-0">
               <AnimatePresence mode="wait">
                 {filteredItems.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center h-[400px] bg-[#111111] border border-restaurant-border/20 text-center p-8">
-                    <Search className="w-16 h-16 text-gold/20 mb-6" />
+                  <div className="flex flex-col items-center justify-center h-100 bg-[#111111] border border-restaurant-border/20 text-center p-8">
+                    <Search className="w-16 h-16 text-gray-100/20 mb-6" />
                     <h3 className="font-display text-2xl text-white mb-3">
                       No dishes found
                     </h3>
@@ -291,7 +291,7 @@ export default function MenuSection({
                     <Button
                       onClick={clearFilters}
                       variant="outline"
-                      className="border-gold text-gold hover:bg-gold hover:text-black rounded-none"
+                      className="border-gray-900 text-gray-100 hover:bg-gray-900 hover:text-white rounded-none"
                     >
                       Clear Filters
                     </Button>
@@ -306,11 +306,11 @@ export default function MenuSection({
                         viewport={{ once: true, margin: "-50px" }}
                       >
                         <div className="flex items-center gap-4 mb-8">
-                          <div className="h-px grow bg-linear-to-r from-transparent to-gold" />
-                          <h2 className="font-display text-3xl text-gold uppercase tracking-widest px-4">
+                          <div className="h-px grow bg-linear-to-r from-transparent to-gray-800" />
+                          <h2 className="font-display text-3xl text-gray-900 uppercase tracking-widest px-4">
                             {category.emoji} {category.name}
                           </h2>
-                          <div className="h-px grow bg-linear-to-l from-transparent to-gold" />
+                          <div className="h-px grow bg-linear-to-l from-transparent to-gray-800" />
                         </div>
                         <div
                           className={
@@ -361,23 +361,23 @@ export default function MenuSection({
                 />
               </AnimateOnScroll>
               <AnimateOnScroll className="p-10 md:p-16 flex flex-col justify-center">
-                <SectionLabel>Chef's Recommendation</SectionLabel>
+                <SectionLabel className="text-white/80">Chef's Recommendation</SectionLabel>
 
                 <h2 className="font-display italic text-4xl lg:text-5xl text-white mb-6">
                   "{chefSpecial.name ?? "Chef Special"}"
                 </h2>
 
-                <Badge className="w-fit bg-gold text-black rounded-none uppercase tracking-widest font-body font-medium text-xs mb-6 border-none px-4 py-1">
+                <Badge className="w-fit bg-green text-black rounded-none uppercase tracking-widest font-body font-medium text-xs mb-6 border-none px-4 py-1">
                   Limited Availability
                 </Badge>
 
-                <p className="font-body text-[#A09880] leading-relaxed mb-8">
+                <p className="font-body text-gray-300 leading-relaxed mb-8">
                   {chefSpecial.description ??
                     "A seasonal masterpiece from our chef."}
                 </p>
 
                 {chefSpecial.tags && (
-                  <div className="space-y-1 mb-10 font-body text-sm text-restaurant-faint uppercase tracking-wider">
+                  <div className="space-y-1 mb-10 font-body text-sm text-gray-300 uppercase tracking-wider">
                     {chefSpecial.tags?.map((tag) => (
                       <p key={tag}>• {tag}</p>
                     ))}
@@ -385,12 +385,12 @@ export default function MenuSection({
                 )}
 
                 <div className="flex items-center justify-between mt-auto">
-                  <span className="font-display text-4xl text-gold">
+                  <span className="font-display text-4xl text-gray-200">
                     ৳{(chefSpecial.price ?? 0).toLocaleString()}
                   </span>
                   <Link
                     href="/reservation"
-                    className="font-body text-white hover:text-gold uppercase tracking-widest text-sm font-medium border-b border-restaurant-muted hover:border-gold transition-colors pb-1"
+                    className="font-body text-white hover:text-gray-200 uppercase tracking-widest text-sm font-medium border-b border-restaurant-muted hover:border-gray-200 transition-colors pb-1"
                   >
                     Book Table →
                   </Link>
@@ -438,12 +438,12 @@ export default function MenuSection({
       )}
 
       {/* SECTION 6: WINE & DRINKS TEASER */}
-      <section className="py-[120px] bg-[#111111]">
+      <section className="py-30 bg-slate-100">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <AnimateOnScroll>
               <SectionLabel>From Our Cellar</SectionLabel>
-              <h2 className="font-display text-4xl lg:text-5xl text-white mb-10">
+              <h2 className="font-display text-4xl lg:text-5xl text-slate-900 mb-10">
                 "Wine & Cocktails"
               </h2>
               <div className="space-y-6 mb-10">
@@ -453,28 +453,28 @@ export default function MenuSection({
                     className="group border-b border-restaurant-border/30 pb-4"
                   >
                     <div className="flex justify-between items-baseline mb-2">
-                      <h4 className="font-display text-xl text-white group-hover:text-gold transition-colors">
+                      <h4 className="font-display text-xl text-slate-900 group-hover:text-gold transition-colors">
                         {drink.name}
                       </h4>
-                      <span className="font-display text-lg text-gold shrink-0">
+                      <span className="font-display text-lg text-black font-medium shrink-0">
                         ৳{drink.price.toLocaleString()}
                       </span>
                     </div>
-                    <p className="font-body text-sm text-[#A09880] w-[85%] truncate">
+                    <p className="font-body text-sm text-gray-700 w-[85%] truncate">
                       {drink.description}
                     </p>
                   </div>
                 ))}
               </div>
             </AnimateOnScroll>
-            <AnimateOnScroll className="bg-[#161616] p-10 md:p-14 border border-restaurant-border/20 relative">
-              <span className="absolute -top-6 -left-2 text-6xl opacity-20">
+            <AnimateOnScroll className="bg-slate-200 p-10 md:p-14 border border-slate-400/20 relative">
+              <span className="absolute -top-6 -left-2 text-6xl opacity-40">
                 🍷
               </span>
-              <h3 className="font-display italic text-2xl text-gold mb-6">
+              <h3 className="font-display italic text-2xl text-slate-900 mb-6">
                 Sommelier's Note
               </h3>
-              <p className="font-body font-light text-restaurant-muted leading-relaxed mb-8 text-lg">
+              <p className="font-body font-light text-slate-700 leading-relaxed mb-8 text-lg">
                 "Our wine list is curated to complement the bold, complex
                 flavors of our seasonal menu."
               </p>
@@ -485,15 +485,15 @@ export default function MenuSection({
 
       {/* SECTION 7: SEASONAL NOTE */}
       {seasonNote && (
-        <section className="py-24 bg-restaurant-bg border-t border-restaurant-border/20 text-center relative overflow-hidden">
+        <section className="py-24 bg-slate-100 border-t border-restaurant-border/20 text-center relative overflow-hidden">
           <div className="container mx-auto px-4 relative z-10">
             <AnimateOnScroll>
-              <h2 className="font-display italic text-4xl md:text-5xl text-white mb-10 max-w-3xl mx-auto leading-tight">
+              <h2 className="font-display italic text-4xl md:text-5xl text-slate-900 mb-10 max-w-3xl mx-auto leading-tight">
                 "{seasonNote.text}"
               </h2>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <Link href={seasonNote.btnLink || "/"}>
-                  <Button className="bg-gold text-[#0A0A0A] hover:bg-gold-light rounded-none h-14 px-8 font-body uppercase tracking-widest text-sm transition-all w-full sm:w-auto shadow-xl">
+                  <Button className="bg-red-500 text-white hover:bg-red-600 rounded-none h-14 px-8 font-body uppercase tracking-widest text-sm transition-all w-full sm:w-auto shadow-xl">
                     {seasonNote.btnText || "Follow Us"}
                   </Button>
                 </Link>

@@ -29,16 +29,16 @@ export default function AboutHero({ hero }: Props) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <SectionLabel>About Us</SectionLabel>
+          <SectionLabel className='text-white'>About Us</SectionLabel>
           <h1 className="font-display italic text-white text-4xl md:text-6xl lg:text-7xl leading-tight mb-6 drop-shadow-xl mt-4">
             {hero.headingLine1 && <span className="block">{hero.headingLine1}</span>}
             {hero.headingLine2 && <span className="block">{hero.headingLine2}</span>}
             {hero.headingAccentLine && (
-              <span className="block text-gold">{hero.headingAccentLine}</span>
+              <span className="block text-white">{hero.headingAccentLine}</span>
             )}
           </h1>
           {hero.subtext && (
-            <p className="font-body font-light text-[#A09880] text-lg md:text-xl max-w-2xl mx-auto">
+            <p className="font-body font-light text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">
               {hero.subtext}
             </p>
           )}

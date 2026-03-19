@@ -53,7 +53,7 @@ const FeaturedMenu = ({ data }: FeaturedMenuProps) => {
   //   };
 
   return (
-    <section id="menu" className="py-[120px] bg-restaurant-surface">
+    <section id="menu" className="py-30 bg-slate-100">
       <div className="container mx-auto px-4">
         <AnimateOnScroll>
           <SectionHeader
@@ -95,7 +95,7 @@ const FeaturedMenu = ({ data }: FeaturedMenuProps) => {
 
           <div className="text-center">
             <Link href="/menu">
-              <div className="inline-flex items-center border border-gold text-gold hover:bg-gold hover:text-black py-4 px-10 font-body uppercase tracking-widest text-sm transition-all duration-300 cursor-pointer">
+              <div className="inline-flex items-center border border-red-500 text-red-500 hover:bg-red-500 hover:text-white py-4 px-10 font-body uppercase tracking-widest text-sm transition-all duration-300 cursor-pointer">
                 View Full Menu
                 <ArrowRight className="ml-2 w-4 h-4" />
               </div>

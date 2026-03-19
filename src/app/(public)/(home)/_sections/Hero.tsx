@@ -58,9 +58,9 @@ const Hero = ({ hero, info }: HeroProps) => {
           transition={{ delay: 0.2, duration: 0.8 }}
           className="flex items-center justify-center gap-4 mb-8"
         >
-          <div className="w-1.5 h-1.5 rounded-full bg-gold" />
-          <div className="w-12 h-px bg-gold" />
-          <div className="w-1.5 h-1.5 rounded-full bg-gold" />
+          <div className="w-1.5 h-1.5 rounded-full bg-red" />
+          <div className="w-12 h-px bg-red" />
+          <div className="w-1.5 h-1.5 rounded-full bg-red" />
         </motion.div>
 
         <motion.div
@@ -68,14 +68,14 @@ const Hero = ({ hero, info }: HeroProps) => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.8 }}
         >
-          <SectionLabel>Fine Dining Experience</SectionLabel>
+          <SectionLabel className="text-white">Fine Dining Experience</SectionLabel>
         </motion.div>
 
         <motion.div
           initial={{ width: 0, opacity: 0 }}
           animate={{ width: 60, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.8 }}
-          className="h-[2px] bg-gold mx-auto mb-8"
+          className="h-0.5 bg-red mx-auto mb-8"
         />
 
         <h1 className="font-display italic text-white text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-8 drop-shadow-lg">
@@ -104,7 +104,7 @@ const Hero = ({ hero, info }: HeroProps) => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.85, duration: 0.8 }}
-              className="block text-gold"
+              className="block text-white"
             >
               {hero.headingAccentLine}
             </motion.span>
@@ -116,7 +116,7 @@ const Hero = ({ hero, info }: HeroProps) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.8 }}
-            className="font-body font-light md:text-lg lg:text-xl text-[#A09880] max-w-lg mx-auto mb-12"
+            className="font-body font-light md:text-lg lg:text-xl text-gray-300 max-w-lg mx-auto mb-12"
           >
             {hero.subtext}
           </motion.p>
@@ -130,7 +130,7 @@ const Hero = ({ hero, info }: HeroProps) => {
         >
           {hero.primaryBtnText && (
             <Link href={hero.primaryBtnLink ?? "/menu"}>
-              <Button className="bg-gold text-[#0A0A0A] hover:bg-gold-light rounded-none h-13 md:h-14 px-6 md:px-8 font-body font-medium text-sm tracking-widest uppercase transition-all duration-300 w-full sm:w-auto">
+              <Button className="bg-red text-[#fffefe] hover:bg-red/90 rounded-none h-13 md:h-14 px-6 md:px-8 font-body font-medium text-sm tracking-widest uppercase transition-all duration-300 w-full sm:w-auto">
                 {hero.primaryBtnText}
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
@@ -140,7 +140,7 @@ const Hero = ({ hero, info }: HeroProps) => {
             <Link href={hero.secondaryBtnLink ?? "/reservation"}>
               <Button
                 variant="outline"
-                className="border-gold text-gold hover:bg-gold/10 hover:text-gold rounded-none h-13 md:h-14 px-6 md:px-8 font-body text-sm tracking-widest uppercase transition-all duration-300 w-full sm:w-auto"
+                className="border-red text-red hover:bg-red/10 hover:text-red rounded-none h-13 md:h-14 px-6 md:px-8 font-body text-sm tracking-widest uppercase transition-all duration-300 w-full sm:w-auto"
               >
                 <CalendarDays className="mr-2 w-4 h-4" />
                 {hero.secondaryBtnText}
@@ -156,18 +156,18 @@ const Hero = ({ hero, info }: HeroProps) => {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 1.8 }}
-          className="hidden lg:block absolute bottom-16 right-16 bg-black/40 backdrop-blur-md rounded-none border border-gold/30 p-5 min-w-[200px] shadow-2xl z-20"
+          className="hidden lg:block absolute bottom-16 right-16 bg-black/40 backdrop-blur-md rounded-none border border-green/30 p-5 min-w-[200px] shadow-2xl z-20"
         >
           <div className="flex items-center gap-2 mb-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
-            <span className="text-gold font-body text-[10px] tracking-widest uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-green animate-pulse" />
+            <span className="text-white font-body text-[10px] tracking-widest uppercase">
               Open Today
             </span>
           </div>
           <p className="text-white font-display italic text-lg">
             {todayHours.openTime} — {todayHours.closeTime}
           </p>
-          <p className="text-gold/60 font-body text-[11px] mt-0.5 uppercase tracking-tighter">
+          <p className="text-green/60 font-body text-[11px] mt-0.5 uppercase tracking-tighter">
             {today} · Walk-ins Welcome
           </p>
         </motion.div>

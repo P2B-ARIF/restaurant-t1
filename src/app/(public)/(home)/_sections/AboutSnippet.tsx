@@ -25,16 +25,16 @@ const AboutSnippet = ({ data }: AboutSnippetProps) => {
   return (
     <section
       id="about"
-      className="py-[120px] container mx-auto px-4 overflow-hidden"
+      className="py-30 px-4 overflow-hidden bg-slate-100 text-gray-900"
     >
-      <div className="grid lg:grid-cols-[55%_45%] gap-10 3xl:gap-20 items-center">
+      <div className="grid lg:grid-cols-[55%_45%] gap-10 3xl:gap-20 items-center container mx-auto ">
         <AnimateOnScroll className="relative">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="relative aspect-3/4 w-full max-w-xl mx-auto 3xl:mx-0 outline outline-gold/30 outline-offset-12"
+            className="relative aspect-3/4 w-full max-w-xl mx-auto 3xl:mx-0 outline outline-green/30 outline-offset-12"
           >
             <Image
               src={urlFor(data.image)
@@ -52,12 +52,12 @@ const AboutSnippet = ({ data }: AboutSnippetProps) => {
         <AnimateOnScroll>
           <div>
             <SectionLabel>{data.label}</SectionLabel>
-            <h2 className="font-display text-4xl lg:text-5xl text-white mb-6 leading-tight">
+            <h2 className="font-display text-4xl lg:text-5xl text-gray-900 mb-6 leading-tight">
               {data.heading}
             </h2>
-            <div className="w-[60px] h-[2px] bg-gold mb-8" />
+            <div className="w-15 h-0.5 bg-green/50 mb-8" />
 
-            <div className="font-body font-light text-restaurant-muted text-lg leading-relaxed space-y-6 mb-12">
+            <div className="font-body font-light text-gray-600 text-lg leading-relaxed space-y-6 mb-12">
               <p>{data.paragraph1}</p>
               <p>{data.paragraph2}</p>
             </div>
@@ -66,10 +66,10 @@ const AboutSnippet = ({ data }: AboutSnippetProps) => {
             <div className="grid grid-cols-3 gap-8 mb-12 pb-12 border-b border-restaurant-border/50">
               {data?.stats?.map((stat, i) => (
                 <div key={i}>
-                  <p className="font-display text-3xl md:text-4xl text-gold mb-2">
+                  <p className="font-display text-3xl md:text-4xl text-green mb-2">
                     {stat.value}
                   </p>
-                  <p className="font-body font-light text-sm text-restaurant-faint">
+                  <p className="font-body font-light text-sm text-gray-400">
                     {stat.label}
                   </p>
                 </div>
@@ -78,7 +78,7 @@ const AboutSnippet = ({ data }: AboutSnippetProps) => {
 
             <Link
               href="/about"
-              className="font-body text-gold uppercase tracking-widest text-sm font-medium hover:underline hover:underline-offset-4 transition-all group inline-flex items-center"
+              className="font-body text-red/80 uppercase tracking-widest text-sm font-medium hover:underline hover:underline-offset-4 transition-all group inline-flex items-center"
             >
               {data.btnText}
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" />

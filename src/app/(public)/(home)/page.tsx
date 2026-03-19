@@ -54,7 +54,7 @@ export default async function Home() {
 
       {/* SECTION 2: MARQUEE STRIP */}
       <section className="bg-restaurant-surface border-y border-[rgba(201,168,76,0.12)] py-4 overflow-hidden flex whitespace-nowrap group">
-        <div className="animate-marquee hover:paused flex gap-8 items-center font-display font-medium text-[#8A6F2E] text-lg tracking-luxury uppercase">
+        <div className="animate-marquee hover:paused flex gap-8 items-center font-display font-medium text-gray-300 text-lg tracking-luxury uppercase">
           {page.marqueeItems &&
             [...page.marqueeItems, ...page.marqueeItems].map((text, i) => (
               <span key={i} className="mx-4">
@@ -139,7 +139,7 @@ export default async function Home() {
           </AnimateOnScroll>
         </div>
       </section> */}
-      <section className="py-20 bg-restaurant-surface border-t border-restaurant-border/30">
+      <section className="py-20 bg-slate-100 border-t border-gray-200/30">
         <div className="container mx-auto px-4 text-center">
           <AnimateOnScroll>
             <SectionLabel>Follow Our Journey</SectionLabel>
@@ -170,7 +170,7 @@ export default async function Home() {
                       href={primaryLink.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-gold hover:text-white transition-colors"
+                      className="text-gray-600 hover:text-white transition-colors"
                     >
                       {isInstagram ? (
                         <Instagram className="w-12 h-12 stroke-[1.5]" />
@@ -180,11 +180,11 @@ export default async function Home() {
                     </a>
                   </div>
 
-                  <h3 className="font-display text-3xl text-white mb-4">
+                  <h3 className="font-display text-3xl text-gray-700 mb-4">
                     {handle.startsWith("@") ? handle : `@${handle}`}
                   </h3>
 
-                  <p className="font-body text-restaurant-muted text-sm font-light mb-8 max-w-md mx-auto">
+                  <p className="font-body text-gray-700 text-sm font-light mb-8 max-w-md mx-auto">
                     {isInstagram
                       ? "See our daily specials and exclusive behind the scenes on Instagram."
                       : "Join our community and get the latest updates on Facebook."}
@@ -193,7 +193,7 @@ export default async function Home() {
                   <Button
                     asChild
                     variant="outline"
-                    className="border-gold text-gold hover:bg-gold hover:text-black rounded-none h-12 px-8 font-body uppercase tracking-widest text-xs transition-colors"
+                    className=" text-red hover:bg-red hover:text-black rounded-none h-12 px-8 font-body uppercase tracking-widest text-xs transition-colors"
                   >
                     <a
                       href={primaryLink.url}

@@ -34,7 +34,7 @@ const GalleryPreview = ({ data }: GalleryPreviewProps) => {
   //   }, [selectedImage]);
 
   return (
-    <section id="gallery" className="py-[120px] bg-restaurant-surface">
+    <section id="gallery" className="py-30 bg-slate-100">
       <div className="container mx-auto px-4">
         <AnimateOnScroll>
           <SectionHeader label={data.label} title={data.heading} />
@@ -75,7 +75,7 @@ const GalleryPreview = ({ data }: GalleryPreviewProps) => {
           <div className="text-center">
             <Link
               href="/gallery"
-              className="font-body text-gold uppercase tracking-widest text-sm font-medium hover:underline hover:underline-offset-4 transition-all group inline-flex items-center"
+              className="font-body text-gray-900 uppercase text-sm font-medium hover:underline hover:underline-offset-4 transition-all group inline-flex items-center"
             >
               Explore Full Gallery
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform" />

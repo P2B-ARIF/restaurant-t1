@@ -138,9 +138,9 @@ export default function ReservationForm({ info }: ReservationFormProps) {
     <div className="min-w-0">
       {/* Step Indicator */}
       <div className="flex items-center justify-between relative mb-12 max-w-md mx-auto">
-        <div className="absolute top-4 left-0 right-0 h-[2px] bg-restaurant-border z-0" />
+        <div className="absolute top-4 left-0 right-0 h-0.5 bg-gray-200 z-0" />
         <div
-          className="absolute top-4 left-0 h-[2px] bg-gold z-0 transition-all duration-500"
+          className="absolute top-4 left-0 h-0.5 bg-gray-800 z-0 transition-all duration-500"
           style={{ width: step === 1 ? "0%" : step === 2 ? "50%" : "100%" }}
         />
         {[
@@ -150,17 +150,17 @@ export default function ReservationForm({ info }: ReservationFormProps) {
         ].map((s) => (
           <div
             key={s.num}
-            className="relative z-10 flex flex-col items-center gap-3 bg-restaurant-bg px-2"
+            className="relative z-10 flex flex-col items-center gap-3 px-2"
           >
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center font-display text-sm custom-transition
-              ${step > s.num ? "bg-gold text-black" : step === s.num ? "bg-gold text-black outline outline-2 outline-offset-4 outline-gold/50" : "bg-[#161616] border border-restaurant-border text-restaurant-muted"}`}
+              ${step > s.num ? "bg-gray-500 text-white" : step === s.num ? "bg-gray-400 text-black outline-2 outline-offset-4 outline-gray-800/50" : "bg-[#161616] border border-restaurant-border text-white"}`}
             >
               {step > s.num ? <Check className="w-4 h-4" /> : s.num}
             </div>
             <span
               className={`text-xs font-body uppercase tracking-widest transition-colors
-              ${step >= s.num ? "text-white" : "text-restaurant-muted"}`}
+              ${step >= s.num ? "text-gray-800" : "text-gray-500"}`}
             >
               {s.label}
             </span>
@@ -170,8 +170,8 @@ export default function ReservationForm({ info }: ReservationFormProps) {
 
       {step === 1 && (
         <AnimateOnScroll>
-          <div className="bg-[#111111] p-10 lg:p-14 border border-restaurant-border/20 shadow-2xl">
-            <h2 className="font-display text-3xl text-white mb-8">
+          <div className="bg-white p-10 lg:p-14 border border-restaurant-border/20 shadow">
+            <h2 className="font-display text-3xl text-gray-900 mb-8">
               Your Details
             </h2>
             <Form {...form}>
@@ -185,13 +185,13 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">
+                        <FormLabel className="font-body text-gray-700 uppercase tracking-wider text-xs">
                           Full Name *
                         </FormLabel>
                         <FormControl>
                           <Input
                             placeholder="John Doe"
-                            className="bg-[#161616] border-restaurant-border/50 text-white focus-visible:ring-gold h-12 rounded-none"
+                            className="bg-[#161616] border-gray-500/50 text-gray-900 focus-visible:ring-gray-500 h-12 rounded-none"
                             {...field}
                           />
                         </FormControl>
@@ -204,14 +204,14 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">
+                        <FormLabel className="font-body text-gray-700 uppercase tracking-wider text-xs">
                           Email *
                         </FormLabel>
                         <FormControl>
                           <Input
                             placeholder="john@example.com"
                             type="email"
-                            className="bg-[#161616] border-restaurant-border/50 text-white focus-visible:ring-gold h-12 rounded-none"
+                            className="bg-[#161616] border-gray-500/50 text-gray-900 focus-visible:ring-gray-500 h-12 rounded-none"
                             {...field}
                           />
                         </FormControl>
@@ -225,13 +225,13 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">
+                      <FormLabel className="font-body text-gray-700 uppercase tracking-wider text-xs">
                         Phone *
                       </FormLabel>
                       <FormControl>
                         <Input
                           placeholder="+880 1XXX XXXXXX"
-                          className="bg-[#161616] border-restaurant-border/50 text-white focus-visible:ring-gold h-12 rounded-none"
+                          className="bg-[#161616] border-gray-500/50 text-gray-900 focus-visible:ring-gray-500 h-12 rounded-none"
                           {...field}
                         />
                       </FormControl>
@@ -244,7 +244,7 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                   name="occasion"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">
+                      <FormLabel className="font-body text-gray-700 uppercase tracking-wider text-xs">
                         Occasion
                       </FormLabel>
                       <Select
@@ -252,11 +252,11 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                         defaultValue={field.value}
                       >
                         <FormControl>
-                          <SelectTrigger className="bg-[#161616] border-restaurant-border/50 text-white focus:ring-gold h-12 rounded-none">
+                          <SelectTrigger className="bg-[#161616] border-gray-500/50 text-gray-900 focus:ring-gray-500 h-12 rounded-none">
                             <SelectValue placeholder="Select occasion" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-[#161616] border-restaurant-border text-white">
+                        <SelectContent className="bg-gray-200 border-gray-500/50 text-gray-900">
                           <SelectItem value="none">None</SelectItem>
                           <SelectItem value="birthday">Birthday</SelectItem>
                           <SelectItem value="anniversary">
@@ -276,13 +276,13 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                   name="requests"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-body text-[#A09880] uppercase tracking-wider text-xs">
+                      <FormLabel className="font-body text-gray-700 uppercase tracking-wider text-xs">
                         Special Requests
                       </FormLabel>
                       <FormControl>
                         <Textarea
                           placeholder="Any dietary restrictions or special requirements?"
-                          className="bg-[#161616] border-restaurant-border/50 text-white focus-visible:ring-gold rounded-none resize-none min-h-[120px]"
+                          className="bg-[#161616] border-gray-500/50 text-gray-900 focus-visible:ring-gray-500 rounded-none resize-none min-h-30"
                           maxLength={500}
                           {...field}
                         />
@@ -293,7 +293,7 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                 />
                 <Button
                   type="submit"
-                  className="w-full bg-gold text-black hover:bg-gold-light rounded-none h-14 font-body uppercase tracking-widest text-sm mt-8"
+                  className="w-full bg-red text-white hover:bg-red-600 rounded-none h-14 font-body uppercase tracking-widest text-sm mt-8"
                 >
                   Continue to Date Selection →
                 </Button>
@@ -305,13 +305,13 @@ export default function ReservationForm({ info }: ReservationFormProps) {
 
       {step === 2 && (
         <AnimateOnScroll>
-          <div className="bg-[#111111] p-10 lg:p-14 border border-restaurant-border/20 shadow-2xl">
-            <h2 className="font-display text-3xl text-white mb-8">
+          <div className="bg-white p-10 lg:p-14 border border-gray-400/20 shadow">
+            <h2 className="font-display text-3xl text-gray-900 mb-8">
               Select Date & Time
             </h2>
             <div className="grid lg:grid-cols-2 gap-8">
               <div>
-                <h3 className="font-body text-white mb-4">Choose Date</h3>
+                <h3 className="font-body text-gray-900 mb-4">Choose Date</h3>
                 <Calendar
                   mode="single"
                   selected={date}
@@ -320,15 +320,15 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                     isPast(date) ||
                     info.closedDays?.includes(format(date, "EEEE"))
                   }
-                  className="bg-[#161616] border-restaurant-border text-white rounded-none"
+                  className="bg-slate-100 border-slate-300 text-black rounded-none"
                 />
-                <p className="text-xs text-restaurant-muted mt-4">
+                <p className="text-xs text-slate-600 mt-4">
                   <Info className="w-3 h-3 inline mr-1" />
                   We are closed on {info.closedDays?.join(", ") || "Mondays"}.
                 </p>
               </div>
               <div>
-                <h3 className="font-body text-white mb-4">Choose Time</h3>
+                <h3 className="font-body text-gray-900 mb-4">Choose Time</h3>
                 <div className="grid grid-cols-2 gap-3">
                   {info.availableTimeSlots?.map((slot) => (
                     <Button
@@ -338,8 +338,8 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                       onClick={() => setTime(slot)}
                       className={`h-12 rounded-none font-body ${
                         time === slot
-                          ? "bg-gold text-black"
-                          : "bg-[#161616] border-restaurant-border text-white hover:border-gold"
+                          ? "bg-green text-white"
+                          : "bg-slate-100! border-slate-300! text-black! hover:border-gold"
                       }`}
                     >
                       {slot}
@@ -349,7 +349,7 @@ export default function ReservationForm({ info }: ReservationFormProps) {
               </div>
             </div>
             <div className="mt-8">
-              <h3 className="font-body text-white mb-4">Number of Guests</h3>
+              <h3 className="font-body text-gray-900 mb-4">Number of Guests</h3>
               <div className="flex items-center gap-4">
                 <Button
                   type="button"
@@ -357,11 +357,11 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                   size="sm"
                   onClick={() => setGuests(Math.max(1, guests - 1))}
                   disabled={guests <= 1}
-                  className="bg-[#161616] border-restaurant-border text-white hover:border-gold rounded-none"
+                  className="bg-[#161616]! border-restaurant-border! text-white! hover:border-gray-500! rounded-none"
                 >
                   <Minus className="w-4 h-4" />
                 </Button>
-                <span className="font-display text-2xl text-white w-16 text-center">
+                <span className="font-display text-2xl text-gray-900 w-16 text-center">
                   {guests}
                 </span>
                 <Button
@@ -370,7 +370,7 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                   size="sm"
                   onClick={() => setGuests(Math.min(20, guests + 1))}
                   disabled={guests >= 20}
-                  className="bg-[#161616] border-restaurant-border text-white hover:border-gold rounded-none"
+                  className="bg-[#161616]! border-restaurant-border! text-white! hover:border-gray-500! rounded-none"
                 >
                   <Plus className="w-4 h-4" />
                 </Button>
@@ -381,14 +381,14 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                 type="button"
                 variant="outline"
                 onClick={() => setStep(1)}
-                className="flex-1 bg-[#161616] border-restaurant-border text-white hover:border-gold rounded-none h-14"
+                className="flex-1 bg-slate-200! border-slate-300! text-black! hover:border-gold! rounded-none h-14"
               >
                 ← Back
               </Button>
               <Button
                 type="button"
                 onClick={handleStep2Next}
-                className="flex-1 bg-gold text-black hover:bg-gold-light rounded-none h-14 font-body uppercase tracking-widest text-sm"
+                className="flex-1 bg-red text-white hover:bg-red/80 rounded-none h-14 font-body uppercase text-sm"
               >
                 Continue to Confirmation →
               </Button>
@@ -399,28 +399,28 @@ export default function ReservationForm({ info }: ReservationFormProps) {
 
       {step === 3 && !showSuccess && (
         <AnimateOnScroll>
-          <div className="bg-[#111111] p-10 lg:p-14 border border-restaurant-border/20 shadow-2xl">
-            <h2 className="font-display text-3xl text-white mb-8">
+          <div className="bg-white p-10 lg:p-14 border border-restaurant-border/20 shadow-xl">
+            <h2 className="font-display text-3xl text-gray-900 mb-8">
               Confirm Your Reservation
             </h2>
             <div className="space-y-6 mb-8">
               <div className="border-b border-restaurant-border/20 pb-4">
-                <h3 className="font-body text-gold uppercase tracking-widest text-xs mb-2">
+                <h3 className="font-body text-gray-900 uppercase tracking-widest text-xs mb-2">
                   Personal Details
                 </h3>
-                <p className="text-white">{formData.name}</p>
-                <p className="text-restaurant-muted">{formData.email}</p>
-                <p className="text-restaurant-muted">{formData.phone}</p>
+                <p className="text-gray-900">{formData.name}</p>
+                <p className="text-gray-600">{formData.email}</p>
+                <p className="text-gray-600">{formData.phone}</p>
               </div>
               <div className="border-b border-restaurant-border/20 pb-4">
-                <h3 className="font-body text-gold uppercase tracking-widest text-xs mb-2">
+                <h3 className="font-body text-gray-900 uppercase tracking-widest text-xs mb-2">
                   Reservation Details
                 </h3>
-                <p className="text-white">
+                <p className="text-gray-900">
                   Date: {date && format(date, "EEEE, MMMM d, yyyy")}
                 </p>
-                <p className="text-white">Time: {time}</p>
-                <p className="text-white">Guests: {guests}</p>
+                <p className="text-gray-900">Time: {time}</p>
+                <p className="text-gray-900">Guests: {guests}</p>
               </div>
             </div>
             <div className="flex gap-4 mt-8">
@@ -428,7 +428,7 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                 type="button"
                 variant="outline"
                 onClick={() => setStep(2)}
-                className="flex-1 bg-[#161616] border-restaurant-border text-white hover:border-gold rounded-none h-14"
+                className="flex-1 bg-[#161616]! border-restaurant-border! text-white hover:border-gold rounded-none h-14"
               >
                 ← Back
               </Button>
@@ -436,7 +436,7 @@ export default function ReservationForm({ info }: ReservationFormProps) {
                 type="button"
                 onClick={handleConfirmReservation}
                 disabled={isSubmitting}
-                className="flex-1 bg-gold text-black hover:bg-gold-light rounded-none h-14 font-body uppercase tracking-widest text-sm"
+                className="flex-1 bg-green text-white hover:bg-green/80 rounded-none h-14 font-body uppercase text-sm"
               >
                 {isSubmitting ? "Processing..." : "Confirm Reservation"}
               </Button>
@@ -448,10 +448,10 @@ export default function ReservationForm({ info }: ReservationFormProps) {
       <Dialog open={showSuccess} onOpenChange={setShowSuccess}>
         <DialogContent className="bg-[#161616] border-restaurant-border text-white rounded-none">
           <DialogHeader>
-            <DialogTitle className="font-display text-2xl text-gold">
+            <DialogTitle className="font-display text-2xl text-gray-200">
               Reservation Confirmed!
             </DialogTitle>
-            <DialogDescription className="text-restaurant-muted">
+            <DialogDescription className="text-gray-400">
               Your table has been successfully reserved. We've sent a
               confirmation email to {formData.email}.
             </DialogDescription>
@@ -461,12 +461,14 @@ export default function ReservationForm({ info }: ReservationFormProps) {
               <p className="text-white font-medium mb-1">
                 {date && format(date, "EEEE, MMMM d, yyyy")} at {time}
               </p>
-              <p className="text-restaurant-muted">Table for {guests} guests</p>
+              <p className="text-gray-400">Table for {guests} guests</p>
             </div>
           </div>
           <DialogFooter>
             <Button
-              onClick={() => (window.location.href = "/")}
+              onClick={() => {
+                window.location.href = "/";
+              }}
               className="w-full bg-gold text-black hover:bg-gold-light rounded-none h-12"
             >
               Return to Homepage

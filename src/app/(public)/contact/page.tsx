@@ -37,7 +37,7 @@ export default async function ContactPage() {
       <ContactHero hero={page.hero} />
 
       {/* SECTION 2: CONTACT FORM + INFO */}
-      <section className="py-[100px] relative z-20 -mt-20">
+      <section className="py-25 relative z-20 -mt-20">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid lg:grid-cols-[55%_45%] gap-8 items-start">
             {/* LEFT: FORM */}
